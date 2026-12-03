@@ -1,3 +1,5 @@
+using TagSelecta.Shared.IO;
+
 namespace TagSelecta.TagDataActions.Abstractions;
 
 public class TagDataActionExecuteContext<TSettings> : ITagDataActionExecuteContext
@@ -5,5 +7,6 @@ public class TagDataActionExecuteContext<TSettings> : ITagDataActionExecuteConte
 {
     public required TSettings Settings { get; init; }
     public required ITagDataActionTarget Target { get; init; }
+    public ICollection<FileWithTagData> CreatedFiles { get; init; } = new List<FileWithTagData>();
     TagDataActionSettings ITagDataActionExecuteContext.Settings => Settings;
 }

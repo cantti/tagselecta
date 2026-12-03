@@ -5,10 +5,13 @@ namespace TagSelecta.TagDataActions.Tests.Utils;
 
 public class TestTarget : ITagDataActionTarget
 {
+    private TagData _currentTagData;
+    private readonly TagData _backupTagData;
+
     public TestTarget(string path, TagData tagData)
     {
-        CurrentTagData = tagData;
-        BackupTagData = tagData;
+        _currentTagData = tagData.Clone();
+        _backupTagData = tagData.Clone();
         BackupPath = path;
         CurrentPath = path;
     }
@@ -17,8 +20,8 @@ public class TestTarget : ITagDataActionTarget
 
     public MoveOptions MoveOptions { get; set; }
 
-    public TagData CurrentTagData { get; private set; }
-    public TagData BackupTagData { get; }
+    public TagData CurrentTagData => _currentTagData.Clone();
+    public TagData BackupTagData => _backupTagData.Clone();
     public string BackupPath { get; }
 
     public void UpdatePath(string path, MoveOptions moveOptions)
@@ -29,6 +32,6 @@ public class TestTarget : ITagDataActionTarget
 
     public void UpdateTagData(TagData tagData)
     {
-        CurrentTagData = tagData;
+        _currentTagData = tagData.Clone();
     }
 }

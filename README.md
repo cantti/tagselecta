@@ -27,6 +27,7 @@ and [TagLibSharp](https://github.com/mono/taglib-sharp) for tag manipulation.
 - `:extractpicture` command to extract pictures to files
 - `:titlecase` command to convert all fields to title case
 - `:split` command to split artists, album artists, composers and genres
+- `:flacsplit` command to split FLAC images into tagged tracks using a CUE sheet and the system `flac` executable (writes immediately)
 - `:autotrack` command to set track number and track total based on file position in the directory
 - `:discogs` command to update album metadata from Discogs release
 - `:musicbrainz` command to update album metadata from Musicbrainz release
