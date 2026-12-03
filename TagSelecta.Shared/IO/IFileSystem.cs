@@ -9,4 +9,5 @@ public interface IFileSystem
     void DeleteDirectory(string path);
     string[] GetFiles(string path);
     void Copy(string sourceFileName, string destFileName);
+    byte[] ReadAllBytes(string path);
 }

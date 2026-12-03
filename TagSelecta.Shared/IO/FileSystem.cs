@@ -36,4 +36,9 @@ public class FileSystem : IFileSystem
     {
         File.Copy(sourceFileName, destFileName);
     }
+
+    public byte[] ReadAllBytes(string path)
+    {
+        return File.ReadAllBytes(path);
+    }
 }

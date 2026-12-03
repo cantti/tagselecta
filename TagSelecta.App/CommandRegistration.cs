@@ -10,6 +10,7 @@ using TagSelecta.TagDataActions.ClearExcept;
 using TagSelecta.TagDataActions.Discogs;
 using TagSelecta.TagDataActions.Discogs.DiscogsApi;
 using TagSelecta.TagDataActions.Edit;
+using TagSelecta.TagDataActions.EmbedPicture;
 using TagSelecta.TagDataActions.ExtractPicture;
 using TagSelecta.TagDataActions.Move;
 using TagSelecta.TagDataActions.MusicBrainz;
@@ -25,6 +26,11 @@ public static class CommandRegistration
     {
         AddEdit(configurator, services);
         AddExtractPicture(configurator, services);
+        configurator
+            .AddTagDataAction<EmbedPictureAction>(services)
+            .WithDescription(
+                "Find and embed a local front cover using the configured cover art priority."
+            );
         AddTitleCase(configurator, services);
         AddSplit(configurator, services);
         AddDiscogs(configurator, services);

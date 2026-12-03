@@ -3,6 +3,7 @@ using TagSelecta.Commands.Tui;
 using TagSelecta.Commands.Tui.TuiCommands;
 using TagSelecta.Shared.Tagging;
 using TagSelecta.TagDataActions.Discogs;
+using TagSelecta.TagDataActions.EmbedPicture;
 using TagSelecta.TagDataActions.MusicBrainz;
 
 namespace TagSelecta.App.Config;
@@ -29,6 +30,9 @@ public static class DependencyInjection
         services.AddSingleton(CreateDiscogsConfig(configModel.Discogs));
         services.AddSingleton(CreateMusicBrainzConfig(configModel.MusicBrainz));
         services.AddSingleton(CreateTaggerConfig(configModel.General));
+        services.AddSingleton(
+            new EmbedPictureConfig { CoverArtPriority = configModel.General.CoverArtPriority }
+        );
         return services;
     }
 
