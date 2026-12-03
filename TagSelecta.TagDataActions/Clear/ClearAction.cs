@@ -20,7 +20,7 @@ public class ClearAction : ITagDataAction<ClearSettings>
 
     public Task Execute(TagDataActionExecuteContext<ClearSettings> context, CancellationToken token)
     {
-        var tagData = context.Target.CurrentTagData;
+        var tagData = context.Target.GetCurrentTagDataCopy();
 
         foreach (var field in tagData.Fields)
         {

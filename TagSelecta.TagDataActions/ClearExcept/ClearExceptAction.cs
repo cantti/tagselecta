@@ -23,7 +23,7 @@ public class ClearExceptAction : ITagDataAction<ClearExceptSettings>
         CancellationToken token
     )
     {
-        var tagData = context.Target.CurrentTagData;
+        var tagData = context.Target.GetCurrentTagDataCopy();
 
         foreach (var field in tagData.Fields)
         {

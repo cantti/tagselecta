@@ -17,7 +17,7 @@ public class AutoTrackAction(IAudioFileScanner fileScanner) : ITagDataAction<Aut
         CancellationToken token
     )
     {
-        var tagData = context.Target.CurrentTagData;
+        var tagData = context.Target.GetCurrentTagDataCopy();
         var directoryFiles = fileScanner
             .Search([context.Target.BackupPath.DirectoryName()], false)
             .Order()

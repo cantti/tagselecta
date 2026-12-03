@@ -24,7 +24,7 @@ public class SplitTests
         );
 
         // Assert
-        var newTagData = item.CurrentTagData;
+        var newTagData = item.GetCurrentTagDataCopy();
         Assert.Equal("Artist1", newTagData.GetValue(FieldName.Artist)[0]);
         Assert.Equal("Artist2", newTagData.GetValue(FieldName.Artist)[1]);
     }

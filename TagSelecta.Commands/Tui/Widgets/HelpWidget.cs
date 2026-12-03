@@ -60,6 +60,13 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
             "Convert field values to title case."
         ),
         new(
+            "trim",
+            "",
+            "Trim whitespace from tag values",
+            ":trim",
+            "Remove leading and trailing whitespace from every tag value, including custom fields. Internal spacing, line breaks within values, value order, duplicates, and artwork are preserved. Use :write to save changes or :undo to discard them."
+        ),
+        new(
             "move",
             "mv",
             "Move files using a template",

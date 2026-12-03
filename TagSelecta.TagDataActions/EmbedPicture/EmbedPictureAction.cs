@@ -23,7 +23,7 @@ public class EmbedPictureAction(IFileSystem fs, EmbedPictureConfig config)
         CancellationToken token
     )
     {
-        var tags = context.Target.CurrentTagData.Clone();
+        var tags = context.Target.GetCurrentTagDataCopy();
         if (
             context.Settings.SkipIfExists && tags.Picture.Any(x => x.Type == PictureType.FrontCover)
         )

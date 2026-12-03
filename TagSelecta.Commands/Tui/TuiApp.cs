@@ -84,7 +84,7 @@ public class TuiApp(
         MetadataOffset = 0;
         Files = files.ToList();
         completionProvider.GenerateCompletions(
-            Files.SelectMany(x => x.CurrentTagData.Fields).Select(x => x.Key)
+            Files.SelectMany(x => x.GetCurrentTagDataCopy().Fields).Select(x => x.Key)
         );
     }
 

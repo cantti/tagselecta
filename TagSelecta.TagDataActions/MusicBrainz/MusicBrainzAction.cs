@@ -99,7 +99,7 @@ public class MusicBrainzAction : ITagDataAction<MusicBrainzSettings>
             throw new TagSelectaException("Release not set");
         }
 
-        var tagData = context.Target.CurrentTagData;
+        var tagData = context.Target.GetCurrentTagDataCopy();
 
         var directoryFiles = _fileScanner
             .Search([context.Target.BackupPath.DirectoryName()], false)

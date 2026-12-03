@@ -33,7 +33,7 @@ public class ExtractPictureAction : ITagDataAction<ExtractPictureSettings>
         CancellationToken token
     )
     {
-        var tagData = context.Target.CurrentTagData;
+        var tagData = context.Target.GetCurrentTagDataCopy();
         var dir = PathUtils.GetDirectoryName(context.Target.BackupPath)!;
         var pictures = tagData
             .Picture.Where(x => _types.Count == 0 || _types.Contains(x.Type))

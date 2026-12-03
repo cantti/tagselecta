@@ -18,7 +18,7 @@ public class MoveAction : ITagDataAction<MoveSettings>
         var formatter = new TagDataFormatter(
             // todo check logic and document
             // if user edited tags we want to use the new tagdata when moving files
-            context.Target.CurrentTagData,
+            context.Target.GetCurrentTagDataCopy(),
             context.Target.BackupPath,
             true
         );

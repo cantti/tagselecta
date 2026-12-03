@@ -28,7 +28,7 @@ public class TitleCaseTests
         );
 
         // Assert
-        var newTagData = item.CurrentTagData;
+        var newTagData = item.GetCurrentTagDataCopy();
         Assert.Equal(["Test Title"], newTagData.GetValue(FieldName.Title));
         Assert.Equal(["Test Artist"], newTagData.GetValue(FieldName.Artist));
     }

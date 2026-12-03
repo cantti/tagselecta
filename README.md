@@ -29,6 +29,7 @@ and [TagLibSharp](https://github.com/mono/taglib-sharp) for tag manipulation.
 - `:autotrack` to set track numbers and totals based on file order in each directory
 - `:split` to split artists, album artists, composers, and genres into multiple values
 - `:titlecase` to convert tag values to title case
+- `:trim` to remove leading and trailing whitespace from all tag values
 - `:discogs` to import album metadata from a Discogs release or master
 - `:musicbrainz` to import album metadata from a MusicBrainz release
 - `:clear` to remove selected tag fields or artwork

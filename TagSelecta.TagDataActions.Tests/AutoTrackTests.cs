@@ -22,13 +22,11 @@ public class AutoTrackTests
 
         var settings = new AutoTrackSettings { KeepDisk = true };
 
-        var item1 = new TestTarget("file1.mp3", new TagData());
-        item1.CurrentTagData.SetValue(FieldName.DiscNumber, "1");
-        item1.CurrentTagData.SetValue(FieldName.DiscTotal, "1");
-
-        var item2 = new TestTarget("file2.mp3", new TagData());
-        item2.CurrentTagData.SetValue(FieldName.DiscNumber, "1");
-        item2.CurrentTagData.SetValue(FieldName.DiscTotal, "1");
+        var tagData = new TagData();
+        tagData.SetValue(FieldName.DiscNumber, "1");
+        tagData.SetValue(FieldName.DiscTotal, "1");
+        var item1 = new TestTarget("file1.mp3", tagData);
+        var item2 = new TestTarget("file2.mp3", tagData);
 
         // Act
         await action.Execute(
@@ -41,8 +39,8 @@ public class AutoTrackTests
         );
 
         // Assert
-        var currentTagData1 = item1.CurrentTagData;
-        var currentTagData2 = item2.CurrentTagData;
+        var currentTagData1 = item1.GetCurrentTagDataCopy();
+        var currentTagData2 = item2.GetCurrentTagDataCopy();
         Assert.Equal(["1"], currentTagData1.GetValue(FieldName.TrackNumber));
         Assert.Equal(["2"], currentTagData1.GetValue(FieldName.TrackTotal));
         Assert.Equal(["1"], currentTagData1.GetValue(FieldName.DiscNumber));
@@ -61,9 +59,10 @@ public class AutoTrackTests
         var scanner = Substitute.For<IAudioFileScanner>();
         scanner.Search(new List<string>(), true).ReturnsForAnyArgs(["file.mp3"]);
         ITagDataAction action = new AutoTrackAction(scanner);
-        var item = new TestTarget("file.mp3", new TagData());
-        item.CurrentTagData.SetValue(FieldName.DiscNumber, "1");
-        item.CurrentTagData.SetValue(FieldName.DiscTotal, "2");
+        var tagData = new TagData();
+        tagData.SetValue(FieldName.DiscNumber, "1");
+        tagData.SetValue(FieldName.DiscTotal, "2");
+        var item = new TestTarget("file.mp3", tagData);
 
         await action.Execute(
             new TagDataActionExecuteContext
@@ -76,11 +75,11 @@ public class AutoTrackTests
 
         Assert.Equal(
             keepDisk ? ["1"] : Array.Empty<string>(),
-            item.CurrentTagData.GetValue(FieldName.DiscNumber)
+            item.GetCurrentTagDataCopy().GetValue(FieldName.DiscNumber)
         );
         Assert.Equal(
             keepDisk ? ["2"] : Array.Empty<string>(),
-            item.CurrentTagData.GetValue(FieldName.DiscTotal)
+            item.GetCurrentTagDataCopy().GetValue(FieldName.DiscTotal)
         );
     }
 }

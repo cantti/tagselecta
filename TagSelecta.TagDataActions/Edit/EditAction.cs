@@ -39,9 +39,9 @@ public class EditAction(IDownloader downloader) : ITagDataAction<EditSettings>
             );
         }
 
-        var tagData = context.Target.CurrentTagData;
+        var tagData = context.Target.GetCurrentTagDataCopy();
         var formatter = new TagDataFormatter(
-            context.Target.BackupTagData,
+            context.Target.GetBackupTagDataCopy(),
             context.Target.BackupPath
         );
 

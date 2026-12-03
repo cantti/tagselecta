@@ -71,7 +71,7 @@ public class EditTests
         );
 
         // Assert
-        var currentTagData = item.CurrentTagData;
+        var currentTagData = item.GetCurrentTagDataCopy();
         Assert.Equal([settings.Album], currentTagData.GetValue(FieldName.Album));
         Assert.Equal([settings.AlbumArtist], currentTagData.GetValue(FieldName.AlbumArtist));
         Assert.Equal(settings.Artist.SplitTagValues(), currentTagData.GetValue(FieldName.Artist));

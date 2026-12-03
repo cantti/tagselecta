@@ -5,6 +5,7 @@ Short summaries from Git tags and commit history, newest first. Every existing v
 ## Unreleased
 
 - Automatically discover and embed front covers with `embedpicture`.
+- Trim surrounding whitespace from tag values with `trim`.
 
 ## 3.x
 

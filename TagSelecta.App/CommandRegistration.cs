@@ -17,6 +17,7 @@ using TagSelecta.TagDataActions.MusicBrainz;
 using TagSelecta.TagDataActions.MusicBrainz.MusicBrainzApi;
 using TagSelecta.TagDataActions.Split;
 using TagSelecta.TagDataActions.TitleCase;
+using TagSelecta.TagDataActions.Trim;
 
 namespace TagSelecta.App;
 
@@ -32,6 +33,7 @@ public static class CommandRegistration
                 "Find and embed a local front cover using the configured cover art priority."
             );
         AddTitleCase(configurator, services);
+        AddTrim(configurator, services);
         AddSplit(configurator, services);
         AddDiscogs(configurator, services);
         AddAutoTrack(configurator, services);
@@ -125,6 +127,13 @@ public static class CommandRegistration
         configurator
             .AddTagDataAction<TitleCaseAction>(services)
             .WithDescription("Convert all fields to title case.");
+    }
+
+    private static void AddTrim(IConfigurator configurator, IServiceCollection services)
+    {
+        configurator
+            .AddTagDataAction<TrimAction>(services)
+            .WithDescription("Trim leading and trailing whitespace from all tag values.");
     }
 
     private static void AddFind(IConfigurator configurator, IServiceCollection services)

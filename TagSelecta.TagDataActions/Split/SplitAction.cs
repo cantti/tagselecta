@@ -13,7 +13,7 @@ public class SplitAction : ITagDataAction<SplitSettings>
 
     public Task Execute(TagDataActionExecuteContext<SplitSettings> context, CancellationToken token)
     {
-        var tagData = context.Target.CurrentTagData;
+        var tagData = context.Target.GetCurrentTagDataCopy();
         var separator = context.Settings.Separator;
 
         // todo make this configurable

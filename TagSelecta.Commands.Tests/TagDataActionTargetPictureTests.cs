@@ -13,20 +13,20 @@ public class TagDataActionTargetPictureTests
         tagData.AddPicture(picture);
         var target = new TagDataActionTarget("file.mp3", tagData);
 
-        var current = target.CurrentTagData;
-        var backup = target.BackupTagData;
+        var current = target.GetCurrentTagDataCopy();
+        var backup = target.GetBackupTagDataCopy();
         Assert.Same(picture, current.Picture[0]);
         Assert.Same(picture, backup.Picture[0]);
 
         current.ClearPicture();
-        Assert.Single(target.CurrentTagData.Picture);
+        Assert.Single(target.GetCurrentTagDataCopy().Picture);
         target.UpdateTagData(current);
         Assert.True(target.HasChanges);
-        Assert.Empty(target.CurrentTagData.Picture);
-        Assert.Single(target.BackupTagData.Picture);
+        Assert.Empty(target.GetCurrentTagDataCopy().Picture);
+        Assert.Single(target.GetBackupTagDataCopy().Picture);
 
         target.Undo();
         Assert.False(target.HasChanges);
-        Assert.Same(picture, target.CurrentTagData.Picture[0]);
+        Assert.Same(picture, target.GetCurrentTagDataCopy().Picture[0]);
     }
 }
