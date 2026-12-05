@@ -18,7 +18,7 @@ Options:
 
 Picture files are written immediately and cannot be removed with `:undo`. Embedded artwork is left unchanged.
 
-CLI equivalent:
+## CLI
 
 ```sh
 tagselecta extractpicture /music/album --type FrontCover --output cover --limit 1

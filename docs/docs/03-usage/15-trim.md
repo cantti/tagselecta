@@ -12,7 +12,7 @@ For example, `"  Track  Title  "` becomes `"Track  Title"`.
 
 Reading tags does not automatically trim them.
 
-CLI equivalent:
+## CLI
 
 ```sh
 tagselecta trim /music/album

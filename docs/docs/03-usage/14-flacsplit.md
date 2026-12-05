@@ -37,8 +37,6 @@ Set only the executable name or path, not command-line arguments. Relative paths
 
 ## CLI
 
-CLI equivalent:
-
 ```sh
 tagselecta flacsplit album.flac
 tagselecta flacsplit album.flac --cue album.cue

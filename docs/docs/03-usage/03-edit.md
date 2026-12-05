@@ -1,4 +1,4 @@
-# Edit command
+# Edit tags
 
 The basic and most common use case is to edit tags for selected files.
 
@@ -90,3 +90,9 @@ Notes:
 - Unknown/non-standard fields are stored as:
     - ID3v2: `TXXX` (description = field name)
     - FLAC/OGG: Xiph comment field with the same key
+
+## CLI
+
+```sh
+tagselecta edit song.mp3 --artist "Artist 1" --title "Track Name"
+```

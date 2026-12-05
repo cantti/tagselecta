@@ -1,4 +1,4 @@
-# Run
+# Run a macro
 
 `run` executes a macro immediately.
 
