@@ -16,7 +16,7 @@ public class TitleCaseAction : ITagDataAction<TitleCaseSettings>
         CancellationToken token
     )
     {
-        var tagData = context.Target.CurrentTagData;
+        var tagData = context.Target.GetCurrentTagDataCopy();
         foreach (var field in tagData.Fields)
         {
             tagData.SetValue(field.Key, field.Text.Select(ToTitleCase).ToList());

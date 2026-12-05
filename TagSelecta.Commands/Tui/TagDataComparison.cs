@@ -11,8 +11,8 @@ internal static class TagDataComparison
 
     public static List<Field> GetFields(TagDataActionTarget file)
     {
-        var tagData = file.CurrentTagData;
-        var backupTagData = file.BackupTagData;
+        var tagData = file.GetCurrentTagDataCopy();
+        var backupTagData = file.GetBackupTagDataCopy();
         var fields = new List<Field>();
 
         AddField("path", file.BackupPath, file.CurrentPath, file.BackupPath == file.CurrentPath);

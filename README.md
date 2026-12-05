@@ -24,8 +24,10 @@ and [TagLibSharp](https://github.com/mono/taglib-sharp) for tag manipulation.
 - CLI and TUI modes
 - `:edit` command to read and write tags
 - `:move` command to move and rename files
+- `:embedpicture` to find and embed local front covers using configurable filename priorities
 - `:extractpicture` command to extract pictures to files
 - `:titlecase` command to convert all fields to title case
+- `:trim` to remove leading and trailing whitespace from all tag values
 - `:split` command to split artists, album artists, composers and genres
 - `:flacsplit` command to split FLAC images into tagged tracks using a CUE sheet and the system `flac` executable (writes immediately)
 - `:autotrack` command to set track number and track total based on file position in the directory
@@ -33,11 +35,10 @@ and [TagLibSharp](https://github.com/mono/taglib-sharp) for tag manipulation.
 - `:musicbrainz` command to update album metadata from Musicbrainz release
 - `:clear` command to clear specified tag fields
 - `:clearexcept` command to clear all tag fields except the ones explicitly kept
-- `find` command to find files by metadata (CLI only)
 - Proper support for multi-value fields (`artist`, `albumartist`, `composer`, `genre`) across tag formats
 - Recursive directory scanning
-- Macros support
-- Preview of changes before applying them
+- Macros for reusable command sequences
+- Preview and undo pending tag and path changes before saving
 - Tree view of files
 - Metadata scrolling, configurable colors, and Nerd Font icons
 - Command history and autocompletion

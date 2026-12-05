@@ -27,6 +27,9 @@ tree_enabled = true
 # preserve id3v1 tags
 keep_id3v1 = false
 
+# local cover filename patterns, tried in order by embedpicture
+cover_art_priority = ["cover.*", "folder.*", "front.*", "*.jpg", "*.jpeg", "*.png"]
+
 # command to run automatically on startup
 startup_command = "selectall && run reggae"
 
@@ -87,3 +90,5 @@ The old `header_visible` setting has been removed. The status panel now shows co
 `musicbrainz.map` customizes how `:musicbrainz` (or `:mb`) writes tags.
 
 Each key is a target tag field name, and each value is a template.
+
+`general.cover_art_priority` controls how [`:embedpicture`](03-tui/14-embedpicture.md) finds local front covers. It is an array of filename patterns, not paths. Patterns support `*` and `?` and are matched case-insensitively. The first alphabetical match for the first matching pattern is used. Search is limited to the audio file's directory and supports JPG, JPEG, PNG, GIF, and BMP images. An empty array disables discovery. The action replaces only front covers and preserves other artwork; use `skipifexists` to keep existing front covers. There is no `embedded` priority entry.

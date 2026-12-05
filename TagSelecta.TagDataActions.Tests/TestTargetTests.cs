@@ -6,46 +6,25 @@ namespace TagSelecta.TagDataActions.Tests;
 public class TestTargetTests
 {
     [Fact]
-    public void Constructor_ClonesInputTags()
+    public void TestTargetClonesTagData()
     {
         var tags = new TagData();
         tags.SetValue(FieldName.Title, "Original");
-        var target = new TestTarget("file.mp3", tags);
+        var item = new TestTarget("file.mp3", tags);
 
-        tags.SetValue(FieldName.Title, "Changed");
+        tags.SetValue(FieldName.Title, "Changed input");
+        item.GetCurrentTagDataCopy().SetValue(FieldName.Title, "Changed current copy");
+        item.GetBackupTagDataCopy().SetValue(FieldName.Title, "Changed backup copy");
 
-        Assert.Equal(["Original"], target.CurrentTagData.GetValue(FieldName.Title));
-        Assert.Equal(["Original"], target.BackupTagData.GetValue(FieldName.Title));
-    }
+        Assert.Equal(["Original"], item.GetCurrentTagDataCopy().GetValue(FieldName.Title));
+        Assert.Equal(["Original"], item.GetBackupTagDataCopy().GetValue(FieldName.Title));
 
-    [Fact]
-    public void Getters_ReturnIndependentClones()
-    {
-        var tags = new TagData();
-        tags.SetValue(FieldName.Title, "Original");
-        var target = new TestTarget("file.mp3", tags);
-
-        target.CurrentTagData.SetValue(FieldName.Title, "Changed current");
-        target.BackupTagData.SetValue(FieldName.Title, "Changed backup");
-
-        Assert.Equal(["Original"], target.CurrentTagData.GetValue(FieldName.Title));
-        Assert.Equal(["Original"], target.BackupTagData.GetValue(FieldName.Title));
-    }
-
-    [Fact]
-    public void UpdateTagData_ClonesInputAndPreservesBackup()
-    {
-        var tags = new TagData();
-        tags.SetValue(FieldName.Title, "Original");
-        var target = new TestTarget("file.mp3", tags);
-        var updated = target.CurrentTagData;
+        var updated = item.GetCurrentTagDataCopy();
         updated.SetValue(FieldName.Title, "Updated");
+        item.UpdateTagData(updated);
+        updated.SetValue(FieldName.Title, "Changed after update");
 
-        target.UpdateTagData(updated);
-        updated.SetValue(FieldName.Title, "Changed afterward");
-
-        Assert.Equal(["Updated"], target.CurrentTagData.GetValue(FieldName.Title));
-        Assert.Equal(["Original"], target.BackupTagData.GetValue(FieldName.Title));
-        Assert.Equal(["Original"], tags.GetValue(FieldName.Title));
+        Assert.Equal(["Updated"], item.GetCurrentTagDataCopy().GetValue(FieldName.Title));
+        Assert.Equal(["Original"], item.GetBackupTagDataCopy().GetValue(FieldName.Title));
     }
 }

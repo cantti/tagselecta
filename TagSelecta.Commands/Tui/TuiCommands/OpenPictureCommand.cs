@@ -20,7 +20,8 @@ public class OpenPictureCommand : ITuiCommand
         }
 
         var picture = context
-            .FocusedFile.CurrentTagData.Picture.OrderBy(x =>
+            .FocusedFile.GetCurrentTagDataCopy()
+            .Picture.OrderBy(x =>
             {
                 return x.Type switch
                 {

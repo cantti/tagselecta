@@ -20,8 +20,16 @@ public class TestTarget : ITagDataActionTarget
 
     public MoveOptions MoveOptions { get; set; }
 
-    public TagData CurrentTagData => _currentTagData.Clone();
-    public TagData BackupTagData => _backupTagData.Clone();
+    public TagData GetCurrentTagDataCopy()
+    {
+        return _currentTagData.Clone();
+    }
+
+    public TagData GetBackupTagDataCopy()
+    {
+        return _backupTagData.Clone();
+    }
+
     public string BackupPath { get; }
 
     public void UpdatePath(string path, MoveOptions moveOptions)

@@ -43,7 +43,7 @@ public class CreatedFilesTests
         Assert.True(source.HasChanges);
         Assert.Equal(
             "Pending album edit",
-            Assert.Single(source.CurrentTagData.GetValue(FieldName.Album))
+            Assert.Single(source.GetCurrentTagDataCopy().GetValue(FieldName.Album))
         );
         Assert.True(other.HasChanges);
         Assert.Equal("/renamed.flac", other.CurrentPath);

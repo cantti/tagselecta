@@ -39,8 +39,8 @@ public class AutoTrackTests
         );
 
         // Assert
-        var currentTagData1 = item1.CurrentTagData;
-        var currentTagData2 = item2.CurrentTagData;
+        var currentTagData1 = item1.GetCurrentTagDataCopy();
+        var currentTagData2 = item2.GetCurrentTagDataCopy();
         Assert.Equal(["1"], currentTagData1.GetValue(FieldName.TrackNumber));
         Assert.Equal(["2"], currentTagData1.GetValue(FieldName.TrackTotal));
         Assert.Equal(["1"], currentTagData1.GetValue(FieldName.DiscNumber));
@@ -75,11 +75,11 @@ public class AutoTrackTests
 
         Assert.Equal(
             keepDisk ? ["1"] : Array.Empty<string>(),
-            item.CurrentTagData.GetValue(FieldName.DiscNumber)
+            item.GetCurrentTagDataCopy().GetValue(FieldName.DiscNumber)
         );
         Assert.Equal(
             keepDisk ? ["2"] : Array.Empty<string>(),
-            item.CurrentTagData.GetValue(FieldName.DiscTotal)
+            item.GetCurrentTagDataCopy().GetValue(FieldName.DiscTotal)
         );
     }
 }

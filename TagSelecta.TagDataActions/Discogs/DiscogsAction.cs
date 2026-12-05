@@ -90,7 +90,7 @@ public class DiscogsAction : ITagDataAction<DiscogsSettings>
             throw new TagSelectaException("Release not set");
         }
 
-        var tagData = context.Target.CurrentTagData;
+        var tagData = context.Target.GetCurrentTagDataCopy();
         var directoryFiles = _fileScanner
             .Search([context.Target.BackupPath.DirectoryName()], false)
             .Order()

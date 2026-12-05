@@ -27,9 +27,15 @@ public class TagDataActionTarget : ITagDataActionTarget
 
     public string BackupPath { get; private set; } = null!;
 
-    public TagData CurrentTagData => _currentTagData.Clone();
+    public TagData GetCurrentTagDataCopy()
+    {
+        return _currentTagData.Clone();
+    }
 
-    public TagData BackupTagData => _backupTagData.Clone();
+    public TagData GetBackupTagDataCopy()
+    {
+        return _backupTagData.Clone();
+    }
 
     public void UpdatePath(string path, MoveOptions moveOptions)
     {

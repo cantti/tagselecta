@@ -61,7 +61,7 @@ public class FlacSplitAction(ITagger tagger, IFileSystem fs) : ITagDataAction<Fl
         {
             token.ThrowIfCancellationRequested();
             var track = sheet.Tracks[i];
-            var tags = context.Target.CurrentTagData;
+            var tags = context.Target.GetCurrentTagDataCopy();
             foreach (var field in sheet.Album.Fields)
             {
                 tags.SetValue(field.Key, field.Text);

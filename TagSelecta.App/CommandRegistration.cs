@@ -10,6 +10,7 @@ using TagSelecta.TagDataActions.ClearExcept;
 using TagSelecta.TagDataActions.Discogs;
 using TagSelecta.TagDataActions.Discogs.DiscogsApi;
 using TagSelecta.TagDataActions.Edit;
+using TagSelecta.TagDataActions.EmbedPicture;
 using TagSelecta.TagDataActions.ExtractPicture;
 using TagSelecta.TagDataActions.FlacSplit;
 using TagSelecta.TagDataActions.Move;
@@ -17,6 +18,7 @@ using TagSelecta.TagDataActions.MusicBrainz;
 using TagSelecta.TagDataActions.MusicBrainz.MusicBrainzApi;
 using TagSelecta.TagDataActions.Split;
 using TagSelecta.TagDataActions.TitleCase;
+using TagSelecta.TagDataActions.Trim;
 
 namespace TagSelecta.App;
 
@@ -26,7 +28,13 @@ public static class CommandRegistration
     {
         AddEdit(configurator, services);
         AddExtractPicture(configurator, services);
+        configurator
+            .AddTagDataAction<EmbedPictureAction>(services)
+            .WithDescription(
+                "Find and embed a local front cover using the configured cover art priority."
+            );
         AddTitleCase(configurator, services);
+        AddTrim(configurator, services);
         AddSplit(configurator, services);
         configurator
             .AddTagDataAction<FlacSplitAction>(services)
@@ -125,6 +133,13 @@ public static class CommandRegistration
         configurator
             .AddTagDataAction<TitleCaseAction>(services)
             .WithDescription("Convert all fields to title case.");
+    }
+
+    private static void AddTrim(IConfigurator configurator, IServiceCollection services)
+    {
+        configurator
+            .AddTagDataAction<TrimAction>(services)
+            .WithDescription("Trim leading and trailing whitespace from all tag values.");
     }
 
     private static void AddFind(IConfigurator configurator, IServiceCollection services)

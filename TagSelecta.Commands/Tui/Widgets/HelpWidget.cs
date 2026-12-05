@@ -67,6 +67,13 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
             "Convert field values to title case."
         ),
         new(
+            "trim",
+            "",
+            "Trim whitespace from tag values",
+            ":trim",
+            "Remove leading and trailing whitespace from every tag value, including custom fields. Internal spacing, line breaks within values, value order, duplicates, and artwork are preserved. Use :write to save changes or :undo to discard them."
+        ),
+        new(
             "move",
             "mv",
             "Move files using a template",
@@ -79,6 +86,13 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
             "Extract picture",
             ":extractpicture",
             "Extract pictures from selected files. Picture files are written immediately, without :write."
+        ),
+        new(
+            "embedpicture",
+            "",
+            "Embed a local front cover",
+            ":embedpicture [skipifexists]",
+            "Find a front cover beside each selected audio file using general.cover_art_priority. Patterns are tried in order, case-insensitively; multiple matches are sorted alphabetically. Add or replace only the front cover, preserving other pictures. Use skipifexists to skip files that already have a front cover. Missing covers are skipped; unreadable replacements leave existing pictures unchanged. Use :write to save changes."
         ),
         new(
             "discogs",

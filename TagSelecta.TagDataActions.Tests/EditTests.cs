@@ -15,7 +15,7 @@ public class EditTests
         // Arrange
         var downloader = Substitute.For<IDownloader>();
 
-        ITagDataAction action = new EditAction(downloader);
+        var action = new EditAction(downloader);
 
         var settings = new EditSettings
         {
@@ -66,15 +66,15 @@ public class EditTests
         // Act
         await action.BeforeExecute(settings, CancellationToken.None);
         await action.Execute(
-            new TagDataActionExecuteContext { Settings = settings, Target = item },
+            new TagDataActionExecuteContext<EditSettings> { Settings = settings, Target = item },
             CancellationToken.None
         );
 
         // Assert
-        var currentTagData = item.CurrentTagData;
+        var currentTagData = item.GetCurrentTagDataCopy();
         Assert.Equal([settings.Album], currentTagData.GetValue(FieldName.Album));
         Assert.Equal([settings.AlbumArtist], currentTagData.GetValue(FieldName.AlbumArtist));
-        Assert.Equal(settings.Artist!.SplitTagValues(), currentTagData.GetValue(FieldName.Artist));
+        Assert.Equal(settings.Artist.SplitTagValues(), currentTagData.GetValue(FieldName.Artist));
         Assert.Equal([settings.Bpm], currentTagData.GetValue(FieldName.Bpm));
         Assert.Equal([settings.Comment], currentTagData.GetValue(FieldName.Comment));
         Assert.Equal([settings.Composer], currentTagData.GetValue(FieldName.Composer));

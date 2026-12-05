@@ -32,7 +32,7 @@ public class ClearExceptTests
         );
 
         // Assert
-        var currentTagData = item.CurrentTagData;
+        var currentTagData = item.GetCurrentTagDataCopy();
         Assert.Equal(["Album"], currentTagData.GetValue(FieldName.Album));
         Assert.Equal(["Title"], currentTagData.GetValue(FieldName.Title));
         Assert.Equal([], currentTagData.GetValue(FieldName.Artist));

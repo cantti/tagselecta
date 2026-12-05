@@ -17,7 +17,8 @@ public class PictureWidget(Appearance theme, TagDataActionTarget? focusedFile, i
         }
 
         var picture = focusedFile
-            .CurrentTagData.Picture.OrderBy(x =>
+            .GetCurrentTagDataCopy()
+            .Picture.OrderBy(x =>
             {
                 return x.Type switch
                 {

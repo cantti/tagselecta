@@ -11,9 +11,10 @@ public class TagDataActionTargetWriter(IFileSystem fs, ITagger tagger)
         target.ResetError();
         try
         {
-            if (!TagDataComparer.AreEqual(target.CurrentTagData, target.BackupTagData))
+            var currentTagData = target.GetCurrentTagDataCopy();
+            if (!TagDataComparer.AreEqual(currentTagData, target.GetBackupTagDataCopy()))
             {
-                tagger.WriteTags(target.BackupPath, target.CurrentTagData);
+                tagger.WriteTags(target.BackupPath, currentTagData);
             }
 
             if (target.CurrentPath != target.BackupPath && !fs.Exists(target.CurrentPath))
