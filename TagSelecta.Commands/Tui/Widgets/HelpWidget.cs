@@ -8,15 +8,8 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
     private const string Fields =
         "album, albumartist, artist, bpm, comment, composer, conductor, copyright, date, discnumber, disctotal, genre, isrc, publisher, title, tracknumber, tracktotal";
 
-    private static readonly HelpEntry[] Entries =
+    private static readonly HelpEntry[] ActionEntries =
     [
-        new(
-            "help",
-            "h",
-            "Show help",
-            ":help [topic]",
-            "Show general help or help for a command or topic. Press esc to close help."
-        ),
         new(
             "edit",
             "e",
@@ -108,6 +101,17 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
             ":musicbrainz release=\"https://musicbrainz.org/release/...\"",
             "Download metadata from a MusicBrainz release URL or ID."
         ),
+    ];
+
+    private static readonly HelpEntry[] CommandEntries =
+    [
+        new(
+            "help",
+            "h",
+            "Show help",
+            ":help [topic]",
+            "Show general help or help for a command or topic. Press esc to close help."
+        ),
         new(
             "selectdir",
             "",
@@ -179,6 +183,8 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
         Navigation("opendocs", "Open the documentation in a browser."),
     ];
 
+    private static IEnumerable<HelpEntry> Entries => ActionEntries.Concat(CommandEntries);
+
     public static IEnumerable<string> Topics =>
         Entries
             .Concat(NavigationEntries)
@@ -196,19 +202,6 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
         var title = "Help";
         if (string.IsNullOrWhiteSpace(topic))
         {
-            var grid = new Grid();
-            grid.AddColumns(2);
-            foreach (var pair in Entries.Chunk(2))
-            {
-                grid.AddRow(
-                    pair.Select(entry =>
-                            $"[bold {theme.AccentFg}]:{entry.Name}[/] [{theme.TextFg}]{Markup.Escape(entry.Summary)}[/]"
-                        )
-                        .Concat(pair.Length == 1 ? [""] : [])
-                        .ToArray()
-                );
-            }
-
             content = new Rows(
                 ThemeText(
                     "Tag and path changes are staged. Use :write to save them or :undo to discard selected changes."
@@ -217,7 +210,9 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
                     "Use :help <command>, :help templates or :help keymap. Press esc to close help."
                 ),
                 Text.Empty,
-                grid
+                CommandGroup("Tag and file actions", ActionEntries),
+                Text.Empty,
+                CommandGroup("TUI commands", CommandEntries)
             );
         }
         else if (topic.Equals("keymap", StringComparison.OrdinalIgnoreCase))
@@ -289,6 +284,24 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
         return SectionPanel
             .Create($"[{theme.TextFg}]{Markup.Escape(title)}[/]", content, theme.Border)
             .ToSegments(options, maxWidth);
+    }
+
+    private IRenderable CommandGroup(string title, IEnumerable<HelpEntry> entries)
+    {
+        var grid = new Grid();
+        grid.AddColumns(2);
+        foreach (var pair in entries.Chunk(2))
+        {
+            grid.AddRow(
+                pair.Select(entry =>
+                        $"[bold {theme.AccentFg}]:{entry.Name}[/] [{theme.TextFg}]{Markup.Escape(entry.Summary)}[/]"
+                    )
+                    .Concat(pair.Length == 1 ? [""] : [])
+                    .ToArray()
+            );
+        }
+
+        return new Rows(new Markup($"[bold {theme.AccentFg}]{Markup.Escape(title)}[/]"), grid);
     }
 
     private Text ThemeText(string text)

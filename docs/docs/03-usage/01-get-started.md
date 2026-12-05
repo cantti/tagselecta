@@ -32,6 +32,8 @@ Use `tab` or `space` to select a file, `esc` to close help or pictures (or clear
 
 Use `:help` (or `:h`) to show command help, `:help edit` for the edit command and standard tag fields, `:help templates` for template examples, or `:help keymap` for shortcuts. The `h` key also opens general help.
 
+General help groups tag and file actions separately from TUI commands for selection, saving, macros, and session controls.
+
 ## Edit tags
 
 Commands are executed using command mode (`:`). All command have the following format: `:command <option>=<value>`.
