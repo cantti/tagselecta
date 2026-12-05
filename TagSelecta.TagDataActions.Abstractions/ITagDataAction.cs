@@ -2,7 +2,7 @@ namespace TagSelecta.TagDataActions.Abstractions;
 
 public interface ITagDataAction
 {
-    Task Execute(ITagDataActionExecuteContext context, CancellationToken token);
+    Task Execute(TagDataActionExecuteContext context, CancellationToken token);
 
     Task<bool> BeforeExecute(TagDataActionSettings settings, CancellationToken token);
 }
@@ -10,7 +10,7 @@ public interface ITagDataAction
 public interface ITagDataAction<TSettings> : ITagDataAction
     where TSettings : TagDataActionSettings
 {
-    Task ITagDataAction.Execute(ITagDataActionExecuteContext context, CancellationToken token)
+    Task ITagDataAction.Execute(TagDataActionExecuteContext context, CancellationToken token)
     {
         return Execute(
             new TagDataActionExecuteContext<TSettings>

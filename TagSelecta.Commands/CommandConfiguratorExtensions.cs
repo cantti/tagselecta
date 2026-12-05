@@ -29,8 +29,10 @@ public static class CommandConfiguratorExtensions
         // make TagDataCommand<TSettings>
         var commandType = typeof(ExecuteTagDataActionCommand<>).MakeGenericType(settingsType);
 
+        // cli commands inject ITagDataAction<TSettings>
         services.AddTransient(actionType, typeof(TAction));
 
+        // tui factory discovers actions through IEnumerable<ITagDataAction>
         services.AddTransient(typeof(ITagDataAction), typeof(TAction));
 
         // find AddCommand<T>(string)
