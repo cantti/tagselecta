@@ -9,7 +9,8 @@ public class TagDataActionTargetExecutor
         TagDataActionTarget target,
         ITagDataAction action,
         TagDataActionSettings settings,
-        CancellationToken token
+        CancellationToken token,
+        Action<string>? print = null
     )
     {
         target.ResetError();
@@ -22,6 +23,7 @@ public class TagDataActionTargetExecutor
                     Settings = settings,
                     Target = target,
                     CreatedFiles = createdFiles,
+                    Print = print ?? (_ => { }),
                 },
                 token
             );

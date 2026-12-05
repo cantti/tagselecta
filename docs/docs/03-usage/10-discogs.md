@@ -8,6 +8,6 @@ Download metadata from Discogs.
 
 `release` can point to:
 - a **release** URL (`.../release/<id>`)
-- a **master** URL (`.../master/<id>`) — TagSelecta uses the main release
+- a **master** URL (`.../master/<id>`): TagSelecta uses the main release
 
 Field mapping can be customized using [settings](../06-settings.md).

@@ -7,7 +7,7 @@ namespace TagSelecta.TagDataActions.Move;
 public class MoveSettings : TagDataActionSettings
 {
     [CommandOption("--template|-t", true)]
-    [Description("Template. For example: {{ track }} - {{ title }}.{{ ext }}")]
+    [Description("Template. For example: {{ tracknumber }} - {{ title }}.{{ ext }}")]
     public required string Template { get; set; }
 
     [CommandOption("--keepemptydirs|-k")]

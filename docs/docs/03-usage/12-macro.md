@@ -1,8 +1,8 @@
 # Macros
 
-Macro is one or more commands that can be executed using `:macro` command.
+Macros are reusable command sequences. Use `:macro` to insert one into the command prompt, or [`:run`](13-run.md) to execute it directly.
 
-Macros are defined in the config file: `~/.config/tagselecta/config.toml`.
+Macros are defined in the [config file](../06-settings.md).
 
 Example:
 

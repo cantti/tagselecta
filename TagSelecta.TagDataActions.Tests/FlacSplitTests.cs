@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.Text;
+using NSubstitute;
 using TagSelecta.Shared.Exceptions;
 using TagSelecta.Shared.IO;
 using TagSelecta.Shared.Tagging;
@@ -45,11 +46,67 @@ public class FlacSplitTests : IDisposable
             Target = new TestTarget(source, new TagData()),
         };
 
-        var action = new FlacSplitAction(new Tagger(new TaggerConfig()), _fs);
+        var action = new FlacSplitAction(
+            new Tagger(new TaggerConfig()),
+            _fs,
+            new FlacSplitConfig { FlacPath = "flac" }
+        );
         await Assert.ThrowsAsync<TagSelectaException>(() => action.Execute(context, token));
 
         Assert.Equal("existing file", await _fs.ReadAllTextAsync(output, token));
         Assert.Empty(context.CreatedFiles);
+    }
+
+    [Fact]
+    public async Task Execute_UsesConfiguredExecutablePath()
+    {
+        var token = TestContext.Current.CancellationToken;
+        var source = PathUtils.Combine(_directory, "album.flac");
+        var executable = PathUtils.Combine(_directory, "missing flac executable");
+        await _fs.WriteAllTextAsync(
+            PathUtils.Combine(_directory, "album.cue"),
+            """
+            FILE "album.flac" WAVE
+            TRACK 01 AUDIO
+            INDEX 01 00:00:00
+            """,
+            token
+        );
+        var tagger = Substitute.For<ITagger>();
+        tagger.GetSampleRate(source).Returns(44100);
+        var action = new FlacSplitAction(
+            tagger,
+            _fs,
+            new FlacSplitConfig { FlacPath = executable }
+        );
+        var context = new TagDataActionExecuteContext<FlacSplitSettings>
+        {
+            Settings = new FlacSplitSettings(),
+            Target = new TestTarget(source, new TagData()),
+        };
+
+        var error = await Assert.ThrowsAsync<TagSelectaException>(() =>
+            action.Execute(context, token)
+        );
+
+        Assert.Contains($"Could not start FLAC executable '{executable}'", error.Message);
+        Assert.Empty(context.CreatedFiles);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData(" ")]
+    public async Task BeforeExecute_RejectsBlankExecutable(string executable)
+    {
+        var action = new FlacSplitAction(
+            new Tagger(new TaggerConfig()),
+            _fs,
+            new FlacSplitConfig { FlacPath = executable }
+        );
+
+        await Assert.ThrowsAsync<TagSelectaException>(() =>
+            action.BeforeExecute(new FlacSplitSettings(), TestContext.Current.CancellationToken)
+        );
     }
 
     [Fact(SkipUnless = nameof(HasFlac), Skip = "Requires flac on PATH.")]
@@ -93,17 +150,30 @@ public class FlacSplitTests : IDisposable
         var tagger = new Tagger(new TaggerConfig());
         var tags = new TagData();
         tags.SetValue(FieldName.Genre, "Dub");
+        var messages = new List<string>();
         var context = new TagDataActionExecuteContext
         {
             Settings = new FlacSplitSettings(),
             Target = new TestTarget(source, tags),
+            Print = messages.Add,
         };
-        ITagDataAction action = new FlacSplitAction(tagger, _fs);
+        ITagDataAction action = new FlacSplitAction(
+            tagger,
+            _fs,
+            new FlacSplitConfig { FlacPath = "flac" }
+        );
 
         await action.Execute(context, token);
 
         var created = context.CreatedFiles.ToList();
         Assert.Equal(2, created.Count);
+        Assert.Equal(
+            [
+                "Splitting track 1 of 2: album image - 01.flac",
+                "Splitting track 2 of 2: album image - 02.flac",
+            ],
+            messages
+        );
         Assert.True(_fs.Exists(source));
         for (var i = 0; i < created.Count; i++)
         {

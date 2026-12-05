@@ -48,6 +48,7 @@ public class CreatedFilesTests
         Assert.True(other.HasChanges);
         Assert.Equal("/renamed.flac", other.CurrentPath);
         Assert.Equal(failAfterCreating, source.Exception is not null);
+        Assert.Contains("Processing [[track]]", context.Messages);
     }
 
     private class TestFactory(ITagDataAction action) : ITagDataActionFactory
@@ -71,6 +72,7 @@ public class CreatedFilesTests
             CancellationToken token
         )
         {
+            context.Print("Processing [track]");
             context.CreatedFiles.Add(new FileWithTagData("/album - 01.flac", new TagData()));
             if (failAfterCreating)
             {
@@ -82,6 +84,7 @@ public class CreatedFilesTests
 
     private class TestContext : ITuiCommandContext
     {
+        public List<string> Messages { get; } = [];
         public int FocusedFileIndex { get; set; }
         public int MetadataOffset { get; set; }
         public IEnumerable<TagDataActionTarget> Files { get; set; } = [];
@@ -99,7 +102,10 @@ public class CreatedFilesTests
 
         public void Quit() { }
 
-        public void Print(string markupMessage) { }
+        public void Print(string markupMessage)
+        {
+            Messages.Add(markupMessage);
+        }
 
         public void SetCommandPromptText(string text) { }
 

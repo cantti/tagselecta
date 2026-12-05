@@ -4,6 +4,7 @@ using TagSelecta.Commands.Tui.TuiCommands;
 using TagSelecta.Shared.Tagging;
 using TagSelecta.TagDataActions.Discogs;
 using TagSelecta.TagDataActions.EmbedPicture;
+using TagSelecta.TagDataActions.FlacSplit;
 using TagSelecta.TagDataActions.MusicBrainz;
 
 namespace TagSelecta.App.Config;
@@ -33,6 +34,7 @@ public static class DependencyInjection
         services.AddSingleton(
             new EmbedPictureConfig { CoverArtPriority = configModel.General.CoverArtPriority }
         );
+        services.AddSingleton(new FlacSplitConfig { FlacPath = configModel.General.FlacPath });
         return services;
     }
 

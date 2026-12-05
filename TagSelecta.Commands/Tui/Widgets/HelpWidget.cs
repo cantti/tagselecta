@@ -8,21 +8,14 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
     private const string Fields =
         "album, albumartist, artist, bpm, comment, composer, conductor, copyright, date, discnumber, disctotal, genre, isrc, publisher, title, tracknumber, tracktotal";
 
-    private static readonly HelpEntry[] Entries =
+    private static readonly HelpEntry[] ActionEntries =
     [
-        new(
-            "help",
-            "h",
-            "Show help",
-            ":help [topic]",
-            "Show general help or help for a command or topic. Press esc to close help."
-        ),
         new(
             "edit",
             "e",
             "Edit tags",
             ":edit artist=\"Artist 1\" title=\"Track Name\"",
-            "Updates fields on selected files. Other fields are left unchanged. Use an empty value to clear a field. Separate multiple artists, album artists, composers or genres with semicolons. See :help templates for formatting and use :write to save changes."
+            "Updates fields on selected files. Other fields are left unchanged. Use an empty value to clear a field. Separate multiple artists, album artists, composers or genres with semicolons. See :help templates for formatting."
         ),
         new(
             "clear",
@@ -57,7 +50,7 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
             "",
             "Split FLAC images using CUE",
             ":flacsplit cue=\"album.cue\"",
-            "Split selected FLAC images into tagged tracks using a single-file CUE sheet and the system flac executable on PATH. Omit cue to find a matching sidecar; explicit cue paths are relative to the source directory. Numbered tracks are written immediately, without :write, and appear after the source in the file list. Existing edits and focus are preserved. Source files are kept and existing outputs are never overwritten. Splitting cannot be undone with :undo."
+            "Split selected FLAC images into tagged tracks using a single-file CUE sheet and the system flac executable. Set general.flac_path to use a custom executable; the default uses PATH. Omit cue to find a matching sidecar; explicit cue paths are relative to the source directory. Numbered tracks are written immediately, without :write, and appear after the source in the file list. Existing edits and focus are preserved. Source files are kept and existing outputs are never overwritten. Splitting cannot be undone with :undo."
         ),
         new(
             "titlecase",
@@ -71,7 +64,7 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
             "",
             "Trim whitespace from tag values",
             ":trim",
-            "Remove leading and trailing whitespace from every tag value, including custom fields. Internal spacing, line breaks within values, value order, duplicates, and artwork are preserved. Use :write to save changes or :undo to discard them."
+            "Remove leading and trailing whitespace from every tag value, including custom fields. Internal spacing, line breaks within values, value order, duplicates, and artwork are preserved."
         ),
         new(
             "move",
@@ -92,7 +85,7 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
             "",
             "Embed a local front cover",
             ":embedpicture [skipifexists]",
-            "Find a front cover beside each selected audio file using general.cover_art_priority. Patterns are tried in order, case-insensitively; multiple matches are sorted alphabetically. Add or replace only the front cover, preserving other pictures. Use skipifexists to skip files that already have a front cover. Missing covers are skipped; unreadable replacements leave existing pictures unchanged. Use :write to save changes."
+            "Find a front cover beside each selected audio file using general.cover_art_priority. Patterns are tried in order, case-insensitively; multiple matches are sorted alphabetically. Add or replace only the front cover, preserving other pictures. Use skipifexists to skip files that already have a front cover. Missing covers are skipped; unreadable replacements leave existing pictures unchanged."
         ),
         new(
             "discogs",
@@ -107,6 +100,17 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
             "Download MusicBrainz metadata",
             ":musicbrainz release=\"https://musicbrainz.org/release/...\"",
             "Download metadata from a MusicBrainz release URL or ID."
+        ),
+    ];
+
+    private static readonly HelpEntry[] CommandEntries =
+    [
+        new(
+            "help",
+            "h",
+            "Show help",
+            ":help [topic]",
+            "Show general help or help for a command or topic. Press esc to close help."
         ),
         new(
             "selectdir",
@@ -179,6 +183,8 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
         Navigation("opendocs", "Open the documentation in a browser."),
     ];
 
+    private static IEnumerable<HelpEntry> Entries => ActionEntries.Concat(CommandEntries);
+
     public static IEnumerable<string> Topics =>
         Entries
             .Concat(NavigationEntries)
@@ -196,25 +202,17 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
         var title = "Help";
         if (string.IsNullOrWhiteSpace(topic))
         {
-            var grid = new Grid();
-            grid.AddColumns(2);
-            foreach (var pair in Entries.Chunk(2))
-            {
-                grid.AddRow(
-                    pair.Select(entry =>
-                            $"[bold {theme.AccentFg}]:{entry.Name}[/] [{theme.TextFg}]{Markup.Escape(entry.Summary)}[/]"
-                        )
-                        .Concat(pair.Length == 1 ? [""] : [])
-                        .ToArray()
-                );
-            }
-
             content = new Rows(
+                ThemeText(
+                    "Tag and path changes are staged. Use :write to save them or :undo to discard selected changes."
+                ),
                 ThemeText(
                     "Use :help <command>, :help templates or :help keymap. Press esc to close help."
                 ),
                 Text.Empty,
-                grid
+                CommandGroup("Tag and file actions", ActionEntries),
+                Text.Empty,
+                CommandGroup("TUI commands", CommandEntries)
             );
         }
         else if (topic.Equals("keymap", StringComparison.OrdinalIgnoreCase))
@@ -241,9 +239,7 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
                 ThemeText(":edit genre=\"{{ genre | string.downcase }}\""),
                 ThemeText(
                     ":move template=\"../{{ year }} - {{ album }}/{{ pad(tracknumber) }}. {{ title }}.{{ ext }}\""
-                ),
-                Text.Empty,
-                ThemeText("Changes to tags and paths are saved with :write.")
+                )
             );
         }
         else
@@ -288,6 +284,24 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
         return SectionPanel
             .Create($"[{theme.TextFg}]{Markup.Escape(title)}[/]", content, theme.Border)
             .ToSegments(options, maxWidth);
+    }
+
+    private IRenderable CommandGroup(string title, IEnumerable<HelpEntry> entries)
+    {
+        var grid = new Grid();
+        grid.AddColumns(2);
+        foreach (var pair in entries.Chunk(2))
+        {
+            grid.AddRow(
+                pair.Select(entry =>
+                        $"[bold {theme.AccentFg}]:{entry.Name}[/] [{theme.TextFg}]{Markup.Escape(entry.Summary)}[/]"
+                    )
+                    .Concat(pair.Length == 1 ? [""] : [])
+                    .ToArray()
+            );
+        }
+
+        return new Rows(new Markup($"[bold {theme.AccentFg}]{Markup.Escape(title)}[/]"), grid);
     }
 
     private Text ThemeText(string text)

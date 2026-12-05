@@ -9,10 +9,15 @@ using TagSelecta.TagDataActions.Abstractions;
 namespace TagSelecta.TagDataActions.FlacSplit;
 
 [TagDataActionInfo("flacsplit")]
-public class FlacSplitAction(ITagger tagger, IFileSystem fs) : ITagDataAction<FlacSplitSettings>
+public class FlacSplitAction(ITagger tagger, IFileSystem fs, FlacSplitConfig config)
+    : ITagDataAction<FlacSplitSettings>
 {
     public Task<bool> BeforeExecute(FlacSplitSettings settings, CancellationToken token)
     {
+        if (string.IsNullOrWhiteSpace(config.FlacPath))
+        {
+            throw new TagSelectaException("general.flac_path must not be empty.");
+        }
         return Task.FromResult(true);
     }
 
@@ -66,6 +71,7 @@ public class FlacSplitAction(ITagger tagger, IFileSystem fs) : ITagDataAction<Fl
             {
                 tags.SetValue(field.Key, field.Text);
             }
+            // default track artist to album performer; track metadata overrides it below
             if (sheet.Album.GetValue(FieldName.AlbumArtist).Count > 0)
             {
                 tags.SetValue(FieldName.Artist, sheet.Album.GetValue(FieldName.AlbumArtist));
@@ -96,6 +102,9 @@ public class FlacSplitAction(ITagger tagger, IFileSystem fs) : ITagDataAction<Fl
                     i + 1 < sheet.Tracks.Count
                         ? sheet.Tracks[i + 1].Frames!.Value * sampleRate / 75
                         : null;
+                context.Print(
+                    $"Splitting track {i + 1} of {sheet.Tracks.Count}: {PathUtils.GetFileName(outputs[i])}"
+                );
                 await Split(source, temporary, start, end, token);
                 tagger.WriteTags(temporary, tags);
                 fs.Move(temporary, outputs[i]);
@@ -157,7 +166,7 @@ public class FlacSplitAction(ITagger tagger, IFileSystem fs) : ITagDataAction<Fl
             );
     }
 
-    private static async Task Split(
+    private async Task Split(
         string source,
         string output,
         long start,
@@ -165,7 +174,8 @@ public class FlacSplitAction(ITagger tagger, IFileSystem fs) : ITagDataAction<Fl
         CancellationToken token
     )
     {
-        var info = new ProcessStartInfo("flac")
+        var executable = PathUtils.Expand(config.FlacPath);
+        var info = new ProcessStartInfo(executable)
         {
             UseShellExecute = false,
             RedirectStandardError = true,
@@ -188,7 +198,7 @@ public class FlacSplitAction(ITagger tagger, IFileSystem fs) : ITagDataAction<Fl
         catch (Win32Exception ex)
         {
             throw new TagSelectaException(
-                $"Could not start flac. Install it and make sure it is on PATH. {ex.Message}"
+                $"Could not start FLAC executable '{executable}': {ex.Message}"
             );
         }
         var error = process.StandardError.ReadToEndAsync();

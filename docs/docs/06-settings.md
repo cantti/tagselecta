@@ -30,6 +30,9 @@ keep_id3v1 = false
 # local cover filename patterns, tried in order by embedpicture
 cover_art_priority = ["cover.*", "folder.*", "front.*", "*.jpg", "*.jpeg", "*.png"]
 
+# flac executable name on path, or a custom executable path
+flac_path = "flac"
+
 # command to run automatically on startup
 startup_command = "selectall && run reggae"
 
@@ -91,4 +94,6 @@ The old `header_visible` setting has been removed. The status panel now shows co
 
 Each key is a target tag field name, and each value is a template.
 
-`general.cover_art_priority` controls how [`:embedpicture`](03-tui/14-embedpicture.md) finds local front covers. It is an array of filename patterns, not paths. Patterns support `*` and `?` and are matched case-insensitively. The first alphabetical match for the first matching pattern is used. Search is limited to the audio file's directory and supports JPG, JPEG, PNG, GIF, and BMP images. An empty array disables discovery. The action replaces only front covers and preserves other artwork; use `skipifexists` to keep existing front covers. There is no `embedded` priority entry.
+`general.cover_art_priority` controls how [`:embedpicture`](03-usage/14-embedpicture.md) finds local front covers. It is an array of filename patterns, not paths. Patterns support `*` and `?` and are matched case-insensitively. The first alphabetical match for the first matching pattern is used. Search is limited to the audio file's directory and supports JPG, JPEG, PNG, GIF, and BMP images. An empty array disables discovery. The action replaces only front covers and preserves other artwork; use `skipifexists` to keep existing front covers. There is no `embedded` priority entry.
+
+`general.flac_path` sets the executable used by [`:flacsplit`](03-usage/14-flacsplit.md#flac-executable). The default `"flac"` uses `PATH` lookup. Set a full path if FLAC is installed elsewhere; paths with spaces and `~/` home expansion are supported.
