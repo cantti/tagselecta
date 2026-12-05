@@ -33,7 +33,10 @@ public class ExecuteTagDataActionCommand(ITagDataActionFactory actionFactory) : 
             actionAttr.AllowRemainingArguments
         );
 
-        await action.BeforeExecute(settings, token);
+        if (!await action.BeforeExecute(settings, token))
+        {
+            return;
+        }
 
         var selectedFilesList = context.SelectedFiles.ToList();
 
@@ -43,10 +46,30 @@ public class ExecuteTagDataActionCommand(ITagDataActionFactory actionFactory) : 
         {
             token.ThrowIfCancellationRequested();
             var file = selectedFilesList[i];
-            await executor.ExecuteTagDataAction(file, action, settings, token);
+            var createdFiles = await executor.ExecuteTagDataAction(file, action, settings, token);
+            if (createdFiles.Count > 0)
+            {
+                var focusedFile = context.FocusedFile;
+                var files = context.Files.ToList();
+                var insertIndex = files.IndexOf(file) + 1;
+                files.InsertRange(
+                    insertIndex,
+                    createdFiles.Select(x => new TagDataActionTarget(x.Path, x.TagData))
+                );
+                context.SetFiles(files);
+                if (focusedFile is not null)
+                {
+                    context.FocusedFileIndex = context.VisibleFiles.ToList().IndexOf(focusedFile);
+                }
+            }
             context.Print(
                 $"Processed {i + 1} of {selectedFilesList.Count} files. "
-                    + $"{selectedFilesList.Count(x => x.Exception is not null)} errors. Type :w to write changes."
+                    + $"{selectedFilesList.Count(x => x.Exception is not null)} errors. "
+                    + (
+                        createdFiles.Count > 0
+                            ? $"Created {createdFiles.Count} tracks on disk."
+                            : "Type :w to write changes."
+                    )
             );
         }
     }

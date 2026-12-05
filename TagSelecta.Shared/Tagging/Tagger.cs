@@ -5,6 +5,12 @@ namespace TagSelecta.Shared.Tagging;
 
 public class Tagger(TaggerConfig taggerConfig) : ITagger
 {
+    public int GetSampleRate(string file)
+    {
+        using var tfile = File.Create(file);
+        return tfile.Properties.AudioSampleRate;
+    }
+
     public TagData ReadTags(string file)
     {
         using var tfile = File.Create(file);

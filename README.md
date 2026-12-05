@@ -22,18 +22,19 @@ and [TagLibSharp](https://github.com/mono/taglib-sharp) for tag manipulation.
 ## Features
 
 - CLI and TUI modes
-- `:edit` to edit tags using literal values or templates
-- `:move` to move and rename files using templates
+- `:edit` command to read and write tags
+- `:move` command to move and rename files
 - `:embedpicture` to find and embed local front covers using configurable filename priorities
-- `:extractpicture` to save embedded pictures as files
-- `:autotrack` to set track numbers and totals based on file order in each directory
-- `:split` to split artists, album artists, composers, and genres into multiple values
-- `:titlecase` to convert tag values to title case
+- `:extractpicture` command to extract pictures to files
+- `:titlecase` command to convert all fields to title case
 - `:trim` to remove leading and trailing whitespace from all tag values
-- `:discogs` to import album metadata from a Discogs release or master
-- `:musicbrainz` to import album metadata from a MusicBrainz release
-- `:clear` to remove selected tag fields or artwork
-- `:clearexcept` to remove all tag fields except those explicitly kept
+- `:split` command to split artists, album artists, composers and genres
+- `:flacsplit` command to split FLAC images into tagged tracks using a CUE sheet and the system `flac` executable (writes immediately)
+- `:autotrack` command to set track number and track total based on file position in the directory
+- `:discogs` command to update album metadata from Discogs release
+- `:musicbrainz` command to update album metadata from Musicbrainz release
+- `:clear` command to clear specified tag fields
+- `:clearexcept` command to clear all tag fields except the ones explicitly kept
 - Proper support for multi-value fields (`artist`, `albumartist`, `composer`, `genre`) across tag formats
 - Recursive directory scanning
 - Macros for reusable command sequences
@@ -93,11 +94,23 @@ wget -qO- https://raw.githubusercontent.com/cantti/tagselecta/main/install.sh | 
 
 This installs to `$HOME/.local/bin` by default.
 
+To install the latest development build from `develop`, add `--dev`:
+
+```sh
+wget -qO- https://raw.githubusercontent.com/cantti/tagselecta/main/install.sh | bash -s -- --dev
+```
+
+Development builds are published automatically after successful builds on every push to `develop`,
+and are available on the [Development build release page](https://github.com/cantti/tagselecta/releases/tag/dev).
+They may be unstable and replace the installed version. Run the default command again to return to stable.
+
 For system-wide install:
 
 ```sh
 wget -qO- https://raw.githubusercontent.com/cantti/tagselecta/main/install.sh | sudo bash -s -- --system
 ```
+
+Use `--dev --system` to install the development build system-wide.
 
 ### Option 4. Download Release (Manual Install)
 

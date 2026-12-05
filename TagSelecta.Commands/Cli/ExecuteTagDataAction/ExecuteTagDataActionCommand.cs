@@ -43,7 +43,8 @@ public class ExecuteTagDataActionCommand<TSettings>(
             await ExecuteAction(settings, files, ct);
 
             if (
-                !settings.Yes
+                files.Any(x => x.HasChanges)
+                && !settings.Yes
                 && !await console.ConfirmAsync(
                     $"{files.Count(x => x.HasChanges)} pending files. {files.Count(x => x.Exception is not null)} errors. Continue?",
                     cancellationToken: ct
@@ -80,7 +81,16 @@ public class ExecuteTagDataActionCommand<TSettings>(
                 foreach (var file in files)
                 {
                     ct.ThrowIfCancellationRequested();
-                    await executor.ExecuteTagDataAction(file, action, settings, ct);
+                    var createdFiles = await executor.ExecuteTagDataAction(
+                        file,
+                        action,
+                        settings,
+                        ct
+                    );
+                    if (createdFiles.Count > 0)
+                    {
+                        console.WriteLine($"Created {createdFiles.Count} tracks on disk.");
+                    }
                     task.Increment(1);
                 }
             });

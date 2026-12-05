@@ -53,6 +53,13 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
             "Split artists, album artists, composers and genres. The separator option can be repeated."
         ),
         new(
+            "flacsplit",
+            "",
+            "Split FLAC images using CUE",
+            ":flacsplit cue=\"album.cue\"",
+            "Split selected FLAC images into tagged tracks using a single-file CUE sheet and the system flac executable on PATH. Omit cue to find a matching sidecar; explicit cue paths are relative to the source directory. Numbered tracks are written immediately, without :write, and appear after the source in the file list. Existing edits and focus are preserved. Source files are kept and existing outputs are never overwritten. Splitting cannot be undone with :undo."
+        ),
+        new(
             "titlecase",
             "",
             "Convert fields to title case",

@@ -1,21 +1,38 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ARG="${1:-}"
 INSTALL_DIR="$HOME/.local/bin"
+CHANNEL="stable"
+INSTALL_TARGET_SET=false
 
-if [[ "$ARG" == "--help" || "$ARG" == "-h" ]]; then
-	echo "Usage: $0 [--system|<install_dir>]"
-	echo "  default: $HOME/.local/bin"
-	echo "  --system: /usr/local/bin (may require sudo)"
-	exit 0
-fi
-
-if [[ "$ARG" == "--system" ]]; then
-	INSTALL_DIR="/usr/local/bin"
-elif [[ -n "$ARG" ]]; then
+for ARG in "$@"; do
+	case "$ARG" in
+	--help | -h)
+		echo "Usage: $0 [--dev] [--system|<install_dir>]"
+		echo "  default: latest stable release into $HOME/.local/bin"
+		echo "  --dev: latest development build (replaces the installed version)"
+		echo "  --system: /usr/local/bin (may require sudo)"
+		exit 0
+		;;
+	--dev)
+		CHANNEL="dev"
+		continue
+		;;
+	--system)
+		ARG="/usr/local/bin"
+		;;
+	-*)
+		echo "Unknown option: $ARG" >&2
+		exit 1
+		;;
+	esac
+	if [[ "$INSTALL_TARGET_SET" == true ]]; then
+		echo "Specify only one install directory or --system." >&2
+		exit 1
+	fi
+	INSTALL_TARGET_SET=true
 	INSTALL_DIR="$ARG"
-fi
+done
 
 REPO="cantti/tagselecta"
 
@@ -62,9 +79,12 @@ ASSET_PREFIX="tagselecta-$OS-$ARCH"
 echo "Detected platform: $OS-$ARCH"
 echo "Looking for asset prefix: $ASSET_PREFIX"
 
-echo "Fetching latest release for $REPO..."
 API_URL="https://api.github.com/repos/$REPO/releases/latest"
-JSON=$(curl -sL "$API_URL")
+if [[ "$CHANNEL" == "dev" ]]; then
+	API_URL="https://api.github.com/repos/$REPO/releases/tags/dev"
+fi
+echo "Fetching latest $CHANNEL release for $REPO..."
+JSON=$(curl -fsSL "$API_URL")
 
 # Select correct binary asset
 DOWNLOAD_URL=$(echo "$JSON" | grep "browser_download_url" | cut -d '"' -f 4 | grep "$ASSET_PREFIX" || true)
@@ -78,7 +98,7 @@ FILENAME=$(basename "$DOWNLOAD_URL")
 TMPDIR=$(mktemp -d)
 
 echo "Downloading $FILENAME ..."
-curl -L "$DOWNLOAD_URL" -o "$TMPDIR/$FILENAME"
+curl -fL "$DOWNLOAD_URL" -o "$TMPDIR/$FILENAME"
 
 echo "Extracting..."
 unzip -q "$TMPDIR/$FILENAME" -d "$TMPDIR"

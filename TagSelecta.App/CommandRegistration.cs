@@ -12,6 +12,7 @@ using TagSelecta.TagDataActions.Discogs.DiscogsApi;
 using TagSelecta.TagDataActions.Edit;
 using TagSelecta.TagDataActions.EmbedPicture;
 using TagSelecta.TagDataActions.ExtractPicture;
+using TagSelecta.TagDataActions.FlacSplit;
 using TagSelecta.TagDataActions.Move;
 using TagSelecta.TagDataActions.MusicBrainz;
 using TagSelecta.TagDataActions.MusicBrainz.MusicBrainzApi;
@@ -35,6 +36,11 @@ public static class CommandRegistration
         AddTitleCase(configurator, services);
         AddTrim(configurator, services);
         AddSplit(configurator, services);
+        configurator
+            .AddTagDataAction<FlacSplitAction>(services)
+            .WithDescription(
+                "Split a FLAC image into tagged tracks using a CUE sheet (writes immediately)."
+            );
         AddDiscogs(configurator, services);
         AddAutoTrack(configurator, services);
         AddMove(configurator, services);

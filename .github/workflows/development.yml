@@ -1,0 +1,93 @@
+name: Development build
+on:
+  push:
+    branches:
+      - develop
+  workflow_dispatch:
+
+concurrency:
+  group: development-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    if: github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        rid: [linux-x64, win-x64, osx-x64, osx-arm64, linux-arm64, linux-bionic-arm64]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "9.0.x"
+      - name: Restore
+        run: dotnet restore
+      - name: Publish for ${{ matrix.rid }}
+        run: |
+          dotnet publish -c Release -r ${{ matrix.rid }} \
+            --self-contained true \
+            -p:PublishSingleFile=true \
+            -p:IncludeNativeLibrariesForSelfExtract=true \
+            -p:DebugType=None \
+            -p:DebugSymbols=false \
+            -p:Version="0.0.0-dev.${GITHUB_RUN_NUMBER}" \
+            -p:SourceRevisionId="$GITHUB_SHA" \
+            -o artifacts/${{ matrix.rid }} \
+            TagSelecta.App
+      - name: Zip output
+        working-directory: artifacts/${{ matrix.rid }}
+        run: zip -r ../tagselecta-${{ matrix.rid }}.zip .
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tagselecta-${{ matrix.rid }}
+          path: artifacts/tagselecta-${{ matrix.rid }}.zip
+
+  release:
+    name: Update development prerelease
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Move development tag
+        run: |
+          git tag --force dev "$GITHUB_SHA"
+          git push --force origin refs/tags/dev
+      - name: Publish development prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          built_at=$(date -u '+%Y-%m-%d %H:%M:%S UTC')
+          cat > release-notes.md <<EOF
+          Latest development build from develop. This build may be unstable.
+
+          Version: 0.0.0-dev.${GITHUB_RUN_NUMBER}
+          Commit: ${GITHUB_SHA}
+          Built: ${built_at}
+          Workflow: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+
+          These downloads are replaced after each successful development build.
+          EOF
+          if gh release view dev > /dev/null 2>&1; then
+            gh release edit dev --title "Development build" \
+              --prerelease --latest=false --notes-file release-notes.md
+          else
+            gh release create dev --verify-tag --title "Development build" \
+              --prerelease --latest=false --notes-file release-notes.md
+          fi
+          gh release upload dev dist/*.zip --clobber
