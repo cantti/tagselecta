@@ -2,7 +2,7 @@ name: Development build
 on:
   push:
     branches:
-      - develop
+      - main
   workflow_dispatch:
 
 concurrency:
@@ -15,7 +15,7 @@ permissions:
 jobs:
   build:
     name: Build
-    if: github.ref == 'refs/heads/develop'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -74,7 +74,7 @@ jobs:
         run: |
           built_at=$(date -u '+%Y-%m-%d %H:%M:%S UTC')
           cat > release-notes.md <<EOF
-          Latest development build from develop. This build may be unstable.
+          Latest development build from main. This build may be unstable.
 
           Version: 0.0.0-dev.${GITHUB_RUN_NUMBER}
           Commit: ${GITHUB_SHA}

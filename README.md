@@ -94,13 +94,13 @@ wget -qO- https://raw.githubusercontent.com/cantti/tagselecta/main/install.sh | 
 
 This installs to `$HOME/.local/bin` by default.
 
-To install the latest development build from `develop`, add `--dev`:
+To install the latest development build from `main`, add `--dev`:
 
 ```sh
 wget -qO- https://raw.githubusercontent.com/cantti/tagselecta/main/install.sh | bash -s -- --dev
 ```
 
-Development builds are published automatically after successful builds on every push to `develop`,
+Development builds are published automatically after successful builds on every push to `main`,
 and are available on the [Development build release page](https://github.com/cantti/tagselecta/releases/tag/dev).
 They may be unstable and replace the installed version. Run the default command again to return to stable.
 
