@@ -6,7 +6,7 @@ import type * as Preset from "@docusaurus/preset-classic";
 
 const config: Config = {
   title: "TagSelecta",
-  tagline: "Dinosaurs are cool",
+  tagline: "Manage audio metadata from your terminal",
   favicon: "favicon.ico",
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
@@ -59,7 +59,7 @@ const config: Config = {
     navbar: {
       title: "TagSelecta",
       logo: {
-        alt: "My Site Logo",
+        alt: "TagSelecta logo",
         src: "/android-chrome-192x192.png",
       },
       items: [

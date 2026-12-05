@@ -9,10 +9,15 @@ using TagSelecta.TagDataActions.Abstractions;
 namespace TagSelecta.TagDataActions.FlacSplit;
 
 [TagDataActionInfo("flacsplit")]
-public class FlacSplitAction(ITagger tagger, IFileSystem fs) : ITagDataAction<FlacSplitSettings>
+public class FlacSplitAction(ITagger tagger, IFileSystem fs, FlacSplitConfig config)
+    : ITagDataAction<FlacSplitSettings>
 {
     public Task<bool> BeforeExecute(FlacSplitSettings settings, CancellationToken token)
     {
+        if (string.IsNullOrWhiteSpace(config.FlacPath))
+        {
+            throw new TagSelectaException("general.flac_path must not be empty.");
+        }
         return Task.FromResult(true);
     }
 
@@ -161,7 +166,7 @@ public class FlacSplitAction(ITagger tagger, IFileSystem fs) : ITagDataAction<Fl
             );
     }
 
-    private static async Task Split(
+    private async Task Split(
         string source,
         string output,
         long start,
@@ -169,7 +174,8 @@ public class FlacSplitAction(ITagger tagger, IFileSystem fs) : ITagDataAction<Fl
         CancellationToken token
     )
     {
-        var info = new ProcessStartInfo("flac")
+        var executable = PathUtils.Expand(config.FlacPath);
+        var info = new ProcessStartInfo(executable)
         {
             UseShellExecute = false,
             RedirectStandardError = true,
@@ -192,7 +198,7 @@ public class FlacSplitAction(ITagger tagger, IFileSystem fs) : ITagDataAction<Fl
         catch (Win32Exception ex)
         {
             throw new TagSelectaException(
-                $"Could not start flac. Install it and make sure it is on PATH. {ex.Message}"
+                $"Could not start FLAC executable '{executable}': {ex.Message}"
             );
         }
         var error = process.StandardError.ReadToEndAsync();

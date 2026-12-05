@@ -15,7 +15,7 @@ internal class Program
 
     static string UpdateHelp(string mdPath)
     {
-        Console.WriteLine("Updating README.md CLI help section...\n");
+        Console.WriteLine("Updating CLI reference...\n");
 
         const string helpStart = "<!-- start:cli-help -->";
         const string helpEnd = "<!-- end:cli-help -->";
@@ -27,7 +27,9 @@ internal class Program
             ("Edit", "run -p:WarningLevel=0 --project ./TagSelecta.App -- edit --help"),
             ("Move", "run -p:WarningLevel=0 --project ./TagSelecta.App -- move --help"),
             ("Split", "run -p:WarningLevel=0 --project ./TagSelecta.App -- split --help"),
+            ("FLAC split", "run -p:WarningLevel=0 --project ./TagSelecta.App -- flacsplit --help"),
             ("Title case", "run -p:WarningLevel=0 --project ./TagSelecta.App -- titlecase --help"),
+            ("Trim", "run -p:WarningLevel=0 --project ./TagSelecta.App -- trim --help"),
             ("Auto Track", "run -p:WarningLevel=0 --project ./TagSelecta.App -- autotrack --help"),
             ("Find", "run -p:WarningLevel=0 --project ./TagSelecta.App -- find --help"),
             ("Discogs", "run -p:WarningLevel=0 --project ./TagSelecta.App -- discogs --help"),
@@ -44,6 +46,11 @@ internal class Program
                 "Extract Picture",
                 "run -p:WarningLevel=0 --project ./TagSelecta.App -- extractpicture --help"
             ),
+            (
+                "Embed Picture",
+                "run -p:WarningLevel=0 --project ./TagSelecta.App -- embedpicture --help"
+            ),
+            ("TUI", "run -p:WarningLevel=0 --project ./TagSelecta.App -- ui --help"),
         };
 
         // Generate new content for md
@@ -102,8 +109,10 @@ internal class Program
         p.WaitForExit();
 
         if (p.ExitCode != 0)
+        {
             throw new Exception($"Command failed: {cmd} {args}\n{err}");
+        }
 
-        return output.Trim();
+        return string.Join("\n", output.Split('\n').Select(line => line.TrimEnd())).Trim();
     }
 }

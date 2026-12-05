@@ -1,10 +1,9 @@
 # Embed a front cover
 
-Use `:embedpicture` to find a local image beside each selected audio file and stage it as the front cover:
+Use `:embedpicture` to find a local image beside each selected audio file and use it as the front cover:
 
 ```text
 :embedpicture
-:write
 ```
 
 By default, the discovered image replaces existing front covers while preserving back covers, artist pictures, and all other artwork. To leave files with an existing front cover unchanged:
@@ -13,7 +12,7 @@ By default, the discovered image replaces existing front covers while preserving
 :embedpicture skipifexists
 ```
 
-`skipifexists` checks only for a front cover: files with just a back cover or other artwork can still receive a front cover. If no matching image is found, the file is left unchanged. Invalid or unreadable images produce an error without discarding existing artwork. Changes remain pending until `:write` and can be undone with `:undo`.
+`skipifexists` checks only for a front cover: files with just a back cover or other artwork can still receive a front cover. If no matching image is found, the file is left unchanged. Invalid or unreadable images produce an error without discarding existing artwork.
 
 ## Discovery settings
 

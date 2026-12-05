@@ -1,36 +1,31 @@
-# CLI Usage
+# CLI usage
 
-CLI mode is useful for scripts and quick edits.
+CLI mode is useful for scripts and quick edits. Run an action on a file or directory:
 
-Basic syntax:
-
+```sh
+tagselecta <command> <path> [options]
 ```
-USAGE:
-    tagselecta [path] [OPTIONS] [COMMAND]
 
-EXAMPLES:
-    tagselecta.dll edit song.mp3 --title 'Song 1' --artist 'Artist1;Artist 2' --key description --value test
-    tagselecta.dll edit song.mp3 --comment 'url=https://github.com'
-    tagselecta.dll edit song.mp3 --artist '{{ artist | regex.replace "^VA$" "Various Artists" "-i" }}'
-    tagselecta.dll discogs . --release https://www.discogs.com/release/4202979-King-Tubby-Dub-From-The-Roots
-    tagselecta.dll find . --query "{{ title | string.downcase |  string.contains 'dub' }}"
+Examples:
 
-OPTIONS:
-    -h, --help       Prints help information
-    -v, --version    Prints version information
-        --no-recursive    Do not scan subdirectories
-
-COMMANDS:
-    edit <path>              Edit tags (read/write). To edit any field, use the --key key1 --value value1 options
-    extractpicture <path>    Extract pictures to files
-    titlecase <path>         Convert all fields to title case
-    split <path>             Split artists, album artists, composers and genres
-    discogs <path>           Update album from a Discogs release or master URL
-    autotrack <path>         Auto track
-    move <path>              Move (rename) files to another directory
-    find <path>              Find files by metadata
-    musicbrainz <path>       Update album from a MusicBrainz release URL or release ID
-    clearexcept <path>       Clear all tag fields except the specified ones
-    clear <path>             Clear specified tag fields
-    ui                       Interactive UI (TUI)
+```sh
+tagselecta edit song.mp3 --title "Song 1" --artist "Artist 1;Artist 2"
+tagselecta edit song.mp3 --key label --value "Test Label"
+tagselecta edit song.mp3 --artist '{{ artist | regex.replace "^VA$" "Various Artists" "-i" }}'
+tagselecta discogs . --release https://www.discogs.com/release/4202979-King-Tubby-Dub-From-The-Roots
+tagselecta embedpicture . --skipifexists
+tagselecta trim .
+tagselecta flacsplit album.flac --cue album.cue
 ```
+
+Directories are scanned recursively by default. Tag-data actions accept `--norecursive` to limit scanning to the specified directory and `--yes` to skip the save confirmation. `flacsplit` and `extractpicture` create files immediately, before any save confirmation.
+
+The CLI-only [`find`](02-find.md) command prints paths matching a metadata query:
+
+```sh
+tagselecta find . --query "{{ title | string.downcase | string.contains 'dub' }}"
+```
+
+Run `tagselecta --help` for the command list or `tagselecta <command> --help` for options. See the [CLI reference](03-cli-commands.md) for all commands, including artwork import/extraction, FLAC splitting, trimming, tag cleanup, and release metadata imports.
+
+To open the TUI instead, run `tagselecta`, `tagselecta <path>`, or `tagselecta ui <path>`. TUI startup options include `--no-recursive` and `--filter`; see [getting started](../03-usage/01-get-started.md).

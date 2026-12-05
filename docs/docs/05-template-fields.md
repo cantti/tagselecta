@@ -1,6 +1,6 @@
 # Templates
 
-TagSelecta uses [Scriban](https://scriban.github.io/) templates to format text from file metadata. Templates are supported in `:edit` values, `:move` destinations, the TUI [`--filter` option](03-tui/01-get-started.md#filter-files-at-startup), and the CLI [`find` query](05-cli/02-find.md). In the TUI, `:help templates` shows a quick reference.
+TagSelecta uses [Scriban](https://scriban.github.io/) templates to format text from file metadata. Templates are supported in `:edit` values, `:move` destinations, the TUI [`--filter` option](03-usage/01-get-started.md#filter-files-at-startup), and the CLI [`find` query](05-cli/02-find.md). In the TUI, `:help templates` shows a quick reference.
 
 ## Use fields
 
@@ -30,7 +30,7 @@ Use metadata to build a destination path:
 :move template="../{{ year }} - {{ album }}/{{ pad(tracknumber) }}. {{ title }}.{{ ext }}"
 ```
 
-For a 2020 album named `Album`, track `1` titled `Song`, and an MP3 file, the destination is `../2020 - Album/01. Song.mp3`, relative to the original file's directory. Run `:write` to apply the move.
+For a 2020 album named `Album`, track `1` titled `Song`, and an MP3 file, the destination is `../2020 - Album/01. Song.mp3`, relative to the original file's directory.
 
 ## Extra fields and functions
 

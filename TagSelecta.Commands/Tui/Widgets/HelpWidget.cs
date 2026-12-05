@@ -22,7 +22,7 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
             "e",
             "Edit tags",
             ":edit artist=\"Artist 1\" title=\"Track Name\"",
-            "Updates fields on selected files. Other fields are left unchanged. Use an empty value to clear a field. Separate multiple artists, album artists, composers or genres with semicolons. See :help templates for formatting and use :write to save changes."
+            "Updates fields on selected files. Other fields are left unchanged. Use an empty value to clear a field. Separate multiple artists, album artists, composers or genres with semicolons. See :help templates for formatting."
         ),
         new(
             "clear",
@@ -57,7 +57,7 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
             "",
             "Split FLAC images using CUE",
             ":flacsplit cue=\"album.cue\"",
-            "Split selected FLAC images into tagged tracks using a single-file CUE sheet and the system flac executable on PATH. Omit cue to find a matching sidecar; explicit cue paths are relative to the source directory. Numbered tracks are written immediately, without :write, and appear after the source in the file list. Existing edits and focus are preserved. Source files are kept and existing outputs are never overwritten. Splitting cannot be undone with :undo."
+            "Split selected FLAC images into tagged tracks using a single-file CUE sheet and the system flac executable. Set general.flac_path to use a custom executable; the default uses PATH. Omit cue to find a matching sidecar; explicit cue paths are relative to the source directory. Numbered tracks are written immediately, without :write, and appear after the source in the file list. Existing edits and focus are preserved. Source files are kept and existing outputs are never overwritten. Splitting cannot be undone with :undo."
         ),
         new(
             "titlecase",
@@ -71,7 +71,7 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
             "",
             "Trim whitespace from tag values",
             ":trim",
-            "Remove leading and trailing whitespace from every tag value, including custom fields. Internal spacing, line breaks within values, value order, duplicates, and artwork are preserved. Use :write to save changes or :undo to discard them."
+            "Remove leading and trailing whitespace from every tag value, including custom fields. Internal spacing, line breaks within values, value order, duplicates, and artwork are preserved."
         ),
         new(
             "move",
@@ -92,7 +92,7 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
             "",
             "Embed a local front cover",
             ":embedpicture [skipifexists]",
-            "Find a front cover beside each selected audio file using general.cover_art_priority. Patterns are tried in order, case-insensitively; multiple matches are sorted alphabetically. Add or replace only the front cover, preserving other pictures. Use skipifexists to skip files that already have a front cover. Missing covers are skipped; unreadable replacements leave existing pictures unchanged. Use :write to save changes."
+            "Find a front cover beside each selected audio file using general.cover_art_priority. Patterns are tried in order, case-insensitively; multiple matches are sorted alphabetically. Add or replace only the front cover, preserving other pictures. Use skipifexists to skip files that already have a front cover. Missing covers are skipped; unreadable replacements leave existing pictures unchanged."
         ),
         new(
             "discogs",
@@ -211,6 +211,9 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
 
             content = new Rows(
                 ThemeText(
+                    "Tag and path changes are staged. Use :write to save them or :undo to discard selected changes."
+                ),
+                ThemeText(
                     "Use :help <command>, :help templates or :help keymap. Press esc to close help."
                 ),
                 Text.Empty,
@@ -241,9 +244,7 @@ public class HelpWidget(Appearance theme, string topic = "") : Renderable
                 ThemeText(":edit genre=\"{{ genre | string.downcase }}\""),
                 ThemeText(
                     ":move template=\"../{{ year }} - {{ album }}/{{ pad(tracknumber) }}. {{ title }}.{{ ext }}\""
-                ),
-                Text.Empty,
-                ThemeText("Changes to tags and paths are saved with :write.")
+                )
             );
         }
         else

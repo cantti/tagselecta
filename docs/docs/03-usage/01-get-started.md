@@ -42,9 +42,6 @@ Some commands accept positional arguments instead, such as `:macro <name>`, `:ru
 Try running `:edit genre=Reggae`. This will edit genre field for selected files.
 Use `tab` for inserting autocomplete suggestions. Use `ctrl+space` to trigger completion.
 
-Tag edits and moves are not applied to audio files until you *write* them using `:write` (`:w`). `:extractpicture` writes picture files immediately.
-
-
 Update multiple fields at once: `:edit genre=Reggae albumartist="King Tubby"`.
 
 Format field values using Scriban template engine:
@@ -52,9 +49,6 @@ Format field values using Scriban template engine:
 ```sh
 # Lowercase genre
 :edit genre="{{ genre | string.downcase }}"
-
-# Set artist from albumartist
-:edit artist="{{ albumartist  }}"
 
 # Set artist from albumartist
 :edit artist="{{ albumartist  }}"
@@ -71,8 +65,14 @@ Very useful command is `move` (`mv`) to rename and move files.
 
 Example:
 ```sh
-:move template="../{{ date }} - {{ album }}/{{ pad(track) }}. {{ title }}.{{ext}}"
+:move template="../{{ date }} - {{ album }}/{{ pad(tracknumber) }}. {{ title }}.{{ext}}"
 ```
+
+## Saving and undo
+
+Tag edits, artwork changes, and moves are staged so you can review them before applying them. Use `:write` (`:w`) to save all pending changes, or `:undo` to discard changes to selected files (or the focused file if none are selected).
+
+Exceptions: `:flacsplit` creates tagged audio files immediately, and `:extractpicture` writes picture files immediately. These file creations cannot be undone with `:undo`.
 
 ## Aliases
 

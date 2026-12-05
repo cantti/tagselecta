@@ -9,8 +9,7 @@ Example:
 ```
 
 The `edit` action updates tag fields on the selected audio files.
-Any option you pass will **overwrite** the existing value for that field (after template formatting, if supported by
-your config). Options you don’t pass are left unchanged.
+Any option you pass will **overwrite** the existing value for that field after [template formatting](../05-template-fields.md). Options you don’t pass are left unchanged. Formatting trims leading and trailing whitespace from the supplied value; multi-value fields also trim each separated value.
 
 Some fields accept multiple values (`albumartist`, `artist`, `composer`, `genre`). Provide multiple values by separating them with a semicolon:
 
@@ -58,6 +57,8 @@ To remove all fields, use the `clear` option.
 - If you provide multiple `--picturetype` values, they are matched by index to `--picture`.
 - If you provide fewer types than pictures, the first provided type may be reused.
 - If no type is provided (or parsing fails), the default type is `FrontCover`.
+
+Each imported picture replaces existing pictures of the same type. For automatic discovery of local front covers, use [`embedpicture`](14-embedpicture.md).
 
 ### Field mapping
 

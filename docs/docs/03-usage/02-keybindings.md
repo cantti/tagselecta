@@ -13,8 +13,10 @@ Below is the list of keybindings (keymap) for the TUI.
 | `Shift+A`        | Select all files in directory        |
 | `j` or `down`    | Move down                            |
 | `k` or `up`      | Move up                              |
-| `Shift+J`        | Scroll metadata down                 |
-| `Shift+K`        | Scroll metadata up                   |
+| `Shift+J`        | Next directory                       |
+| `Shift+K`        | Previous directory                   |
+| `Ctrl+d` or `PageDown` | Scroll metadata down             |
+| `Ctrl+u` or `PageUp`   | Scroll metadata up               |
 | `e`              | Toggle file list (explorer)          |
 | `m`              | Toggle metadata panel                |
 | `t`              | Toggle tree                          |

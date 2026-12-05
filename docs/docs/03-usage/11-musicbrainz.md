@@ -1,4 +1,4 @@
-# Musicbrainz command
+# MusicBrainz command
 
 Download metadata from MusicBrainz.
 
