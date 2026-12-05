@@ -18,6 +18,7 @@ public interface ITagDataAction<TSettings> : ITagDataAction
                 Settings = (TSettings)context.Settings,
                 Target = context.Target,
                 CreatedFiles = context.CreatedFiles,
+                Print = context.Print,
             },
             token
         );

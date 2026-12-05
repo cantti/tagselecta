@@ -66,6 +66,7 @@ public class FlacSplitAction(ITagger tagger, IFileSystem fs) : ITagDataAction<Fl
             {
                 tags.SetValue(field.Key, field.Text);
             }
+            // default track artist to album performer; track metadata overrides it below
             if (sheet.Album.GetValue(FieldName.AlbumArtist).Count > 0)
             {
                 tags.SetValue(FieldName.Artist, sheet.Album.GetValue(FieldName.AlbumArtist));
@@ -96,6 +97,9 @@ public class FlacSplitAction(ITagger tagger, IFileSystem fs) : ITagDataAction<Fl
                     i + 1 < sheet.Tracks.Count
                         ? sheet.Tracks[i + 1].Frames!.Value * sampleRate / 75
                         : null;
+                context.Print(
+                    $"Splitting track {i + 1} of {sheet.Tracks.Count}: {PathUtils.GetFileName(outputs[i])}"
+                );
                 await Split(source, temporary, start, end, token);
                 tagger.WriteTags(temporary, tags);
                 fs.Move(temporary, outputs[i]);

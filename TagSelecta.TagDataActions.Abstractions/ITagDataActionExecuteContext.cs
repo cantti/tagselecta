@@ -9,4 +9,6 @@ public interface ITagDataActionExecuteContext
     TagDataActionSettings Settings { get; }
 
     ICollection<FileWithTagData> CreatedFiles { get; }
+
+    Action<string> Print { get; }
 }

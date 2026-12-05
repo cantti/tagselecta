@@ -93,10 +93,12 @@ public class FlacSplitTests : IDisposable
         var tagger = new Tagger(new TaggerConfig());
         var tags = new TagData();
         tags.SetValue(FieldName.Genre, "Dub");
+        var messages = new List<string>();
         var context = new TagDataActionExecuteContext
         {
             Settings = new FlacSplitSettings(),
             Target = new TestTarget(source, tags),
+            Print = messages.Add,
         };
         ITagDataAction action = new FlacSplitAction(tagger, _fs);
 
@@ -104,6 +106,13 @@ public class FlacSplitTests : IDisposable
 
         var created = context.CreatedFiles.ToList();
         Assert.Equal(2, created.Count);
+        Assert.Equal(
+            [
+                "Splitting track 1 of 2: album image - 01.flac",
+                "Splitting track 2 of 2: album image - 02.flac",
+            ],
+            messages
+        );
         Assert.True(_fs.Exists(source));
         for (var i = 0; i < created.Count; i++)
         {

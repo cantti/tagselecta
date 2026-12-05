@@ -85,7 +85,8 @@ public class ExecuteTagDataActionCommand<TSettings>(
                         file,
                         action,
                         settings,
-                        ct
+                        ct,
+                        message => console.WriteLine(message)
                     );
                     if (createdFiles.Count > 0)
                     {

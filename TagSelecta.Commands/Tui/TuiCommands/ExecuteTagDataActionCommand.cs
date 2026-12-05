@@ -1,4 +1,5 @@
 using System.Reflection;
+using Spectre.Console;
 using Spectre.Console.Cli;
 using TagSelecta.Shared.Exceptions;
 using TagSelecta.Shared.Tagging;
@@ -46,7 +47,13 @@ public class ExecuteTagDataActionCommand(ITagDataActionFactory actionFactory) : 
         {
             token.ThrowIfCancellationRequested();
             var file = selectedFilesList[i];
-            var createdFiles = await executor.ExecuteTagDataAction(file, action, settings, token);
+            var createdFiles = await executor.ExecuteTagDataAction(
+                file,
+                action,
+                settings,
+                token,
+                message => context.Print(Markup.Escape(message))
+            );
             if (createdFiles.Count > 0)
             {
                 var focusedFile = context.FocusedFile;
