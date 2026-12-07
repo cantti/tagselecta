@@ -4,11 +4,11 @@ Short summaries from Git tags and commit history, newest first. Every existing v
 
 ## Unreleased
 
-- Automatically discover and embed front covers with `embedpicture`.
-- Trim surrounding whitespace from tag values with `trim`.
+- Ignore development and prerelease tags when bumping release versions.
 
 ## 3.x
 
+- **3.2.0**: Added `embedpicture`, `trim`, and CUE-based `flacsplit`; configurable FLAC executable, action status messages, development builds, and refreshed docs.
 - **3.1.0**: Lower memory usage, startup filtering, and directory navigation shortcuts.
 - **3.0.1**: Show the keymap shortcut in the default status panel.
 - **3.0.0**: Redesigned TUI and refreshed file-list components.
