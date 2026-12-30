@@ -4,6 +4,7 @@ Short summaries from Git tags and commit history, newest first. Every existing v
 
 ## Unreleased
 
+- Add `Ctrl+F`/`Ctrl+B` cursor movement and `Ctrl+P`/`Ctrl+N` history navigation in command-input mode.
 - Ignore development and prerelease tags when bumping release versions.
 
 ## 3.x

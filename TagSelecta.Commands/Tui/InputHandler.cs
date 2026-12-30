@@ -57,6 +57,23 @@ public class InputHandler(HotkeyMap hotkeys, ICompletionProvider completionProvi
 
     private string? HandleCommandMode(ConsoleKeyInfo key)
     {
+        if (key.Modifiers.HasFlag(ConsoleModifiers.Control))
+        {
+            var navigationKey = key.Key switch
+            {
+                ConsoleKey.F => ConsoleKey.RightArrow,
+                ConsoleKey.B => ConsoleKey.LeftArrow,
+                ConsoleKey.P => ConsoleKey.UpArrow,
+                ConsoleKey.N => ConsoleKey.DownArrow,
+                _ => key.Key,
+            };
+
+            if (navigationKey != key.Key)
+            {
+                key = new ConsoleKeyInfo('\0', navigationKey, false, false, false);
+            }
+        }
+
         // ctrl+space => complete or cycle through completions
         if (
             key.Modifiers.HasFlag(ConsoleModifiers.Control)
