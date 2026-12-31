@@ -184,6 +184,8 @@ OPTIONS:
 
 Removes whitespace and selected invisible characters from the edges of each tag value, preserving interior text. See [Trim whitespace](../03-usage/15-trim.md) for the supported characters and examples.
 
+By default, all fields are trimmed. Select fields with flags such as `--artist --title`, and use `--key label` for custom fields. Repeat `--key` to select multiple fields. Other fields are left unchanged.
+
 ```
 DESCRIPTION:
 Trim leading and trailing whitespace from all tag values
@@ -198,6 +200,24 @@ OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
         --yes            Skip confirmation before writing changes to files
+        --album
+        --albumartist
+        --artist
+        --bpm
+        --comment
+        --composer
+        --conductor
+        --copyright
+        --date
+        --discnumber
+        --disctotal
+        --genre
+        --isrc
+        --publisher
+        --title
+        --tracknumber
+        --tracktotal
+    -k, --key
 ```
 
 ### Auto Track command

@@ -1,12 +1,20 @@
+using TagSelecta.Shared.Tagging;
 using TagSelecta.TagDataActions.Abstractions;
 
 namespace TagSelecta.TagDataActions.Trim;
 
-[TagDataActionInfo("trim")]
+[TagDataActionInfo(
+    "trim",
+    AllowRemainingArguments = true,
+    FieldNameCompletion = FieldNameCompletion.Boolean
+)]
 public class TrimAction : ITagDataAction<TrimSettings>
 {
+    private HashSet<string> _fieldsToTrim = [];
+
     public Task<bool> BeforeExecute(TrimSettings settings, CancellationToken token)
     {
+        _fieldsToTrim = BuildFieldsToTrim(settings);
         return Task.FromResult(true);
     }
 
@@ -15,11 +23,38 @@ public class TrimAction : ITagDataAction<TrimSettings>
         var tagData = context.Target.GetCurrentTagDataCopy();
         foreach (var field in tagData.Fields)
         {
-            tagData.SetValue(field.Key, field.Text.Select(TrimValue));
+            if (_fieldsToTrim.Count == 0 || _fieldsToTrim.Contains(field.Key))
+            {
+                tagData.SetValue(field.Key, field.Text.Select(TrimValue));
+            }
         }
 
         context.Target.UpdateTagData(tagData);
         return Task.CompletedTask;
+    }
+
+    private static HashSet<string> BuildFieldsToTrim(TrimSettings settings)
+    {
+        var fieldsToTrim = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var settingProperties = typeof(TrimSettings)
+            .GetProperties()
+            .Where(x => x.PropertyType == typeof(bool))
+            .ToDictionary(x => x.Name, x => x, StringComparer.OrdinalIgnoreCase);
+
+        foreach (var field in FieldName.All())
+        {
+            if ((bool)settingProperties[field].GetValue(settings)!)
+            {
+                fieldsToTrim.Add(field);
+            }
+        }
+
+        foreach (var key in settings.Key)
+        {
+            fieldsToTrim.Add(key.NormalizeKey());
+        }
+
+        return fieldsToTrim;
     }
 
     private static string TrimValue(string value)

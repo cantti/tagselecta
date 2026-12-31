@@ -6,6 +6,15 @@ Use `:trim` to remove leading and trailing whitespace and selected invisible cha
 :trim
 ```
 
+With no field names, all fields are trimmed. To trim only specific fields, list them like with `:clear`:
+
+```text
+:trim artist title
+:trim artist label
+```
+
+Standard and custom field names are supported, with field-name completion. Names are case-insensitive. You can also use `:trim key=label`. Fields you do not select are left unchanged.
+
 Each value in a multi-value field is trimmed separately. The following characters are removed only from the beginning and end:
 
 - Whitespace, including spaces, tabs, and line breaks
@@ -29,3 +38,12 @@ Run `:w` to save the changes. Trimming changes tag values only, not file or fold
 ```sh
 tagselecta trim /music/album
 ```
+
+Use standard field flags and repeat `--key` (or `-k`) for additional fields:
+
+```sh
+tagselecta trim /music/album --artist --title
+tagselecta trim /music/album --artist --key label --key catalognumber
+```
+
+Omit the field options to trim all fields.

@@ -8,6 +8,85 @@ namespace TagSelecta.TagDataActions.Tests;
 
 public class TrimTests
 {
+    [Fact]
+    public async Task TrimSelectedFields()
+    {
+        ITagDataAction action = new TrimAction();
+        var settings = new TrimSettings { Artist = true, Key = [" LABEL ", "TITLE", "missing"] };
+        var tagData = new TagData();
+        tagData.SetValue(FieldName.Artist, [" Reggae George \u200e", " Another Artist "]);
+        tagData.SetValue(FieldName.Title, " Title ");
+        tagData.SetValue(FieldName.Album, " Album ");
+        tagData.SetValue("label", " Label ");
+        tagData.SetValue("catalognumber", " Catalog Number ");
+        var item = new TestTarget("file.mp3", tagData);
+        var token = TestContext.Current.CancellationToken;
+
+        await action.BeforeExecute(settings, token);
+        await action.Execute(
+            new TagDataActionExecuteContext { Settings = settings, Target = item },
+            token
+        );
+
+        var current = item.GetCurrentTagDataCopy();
+        Assert.Equal(["Reggae George", "Another Artist"], current.GetValue(FieldName.Artist));
+        Assert.Equal(["Title"], current.GetValue(FieldName.Title));
+        Assert.Equal(["Label"], current.GetValue("label"));
+        Assert.Equal([" Album "], current.GetValue(FieldName.Album));
+        Assert.Equal([" Catalog Number "], current.GetValue("catalognumber"));
+        Assert.Empty(current.GetValue("missing"));
+        Assert.True(TagDataComparer.AreEqual(tagData, item.GetBackupTagDataCopy()));
+    }
+
+    [Fact]
+    public async Task TrimMissingField_DoesNotTrimOtherFields()
+    {
+        ITagDataAction action = new TrimAction();
+        var settings = new TrimSettings { Key = ["missing"] };
+        var tagData = new TagData();
+        tagData.SetValue(FieldName.Title, " Title ");
+        var item = new TestTarget("file.mp3", tagData);
+        var token = TestContext.Current.CancellationToken;
+
+        await action.BeforeExecute(settings, token);
+        await action.Execute(
+            new TagDataActionExecuteContext { Settings = settings, Target = item },
+            token
+        );
+
+        Assert.True(TagDataComparer.AreEqual(tagData, item.GetCurrentTagDataCopy()));
+    }
+
+    [Fact]
+    public async Task TrimSettings_AllStandardFieldsCanBeSelected()
+    {
+        ITagDataAction action = new TrimAction();
+        var token = TestContext.Current.CancellationToken;
+        foreach (var field in FieldName.All())
+        {
+            var settings = new TrimSettings();
+            var property = Assert.Single(
+                typeof(TrimSettings).GetProperties(),
+                x => x.Name.Equals(field, StringComparison.OrdinalIgnoreCase)
+            );
+            Assert.Equal(typeof(bool), property.PropertyType);
+            property.SetValue(settings, true);
+            var tagData = new TagData();
+            tagData.SetValue(field, " Value ");
+            tagData.SetValue("custom", " Unchanged ");
+            var item = new TestTarget("file.mp3", tagData);
+
+            await action.BeforeExecute(settings, token);
+            await action.Execute(
+                new TagDataActionExecuteContext { Settings = settings, Target = item },
+                token
+            );
+
+            Assert.Equal(["Value"], item.GetCurrentTagDataCopy().GetValue(field));
+            Assert.Equal([" Unchanged "], item.GetCurrentTagDataCopy().GetValue("custom"));
+        }
+    }
+
     [Theory]
     [InlineData("Reggae George \u200e", "Reggae George")]
     [InlineData("\u200e Artist \u200e", "Artist")]

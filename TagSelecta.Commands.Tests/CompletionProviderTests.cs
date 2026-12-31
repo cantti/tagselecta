@@ -2,6 +2,7 @@ using TagSelecta.Commands.Tui.Completion;
 using TagSelecta.Commands.Tui.TuiCommands;
 using TagSelecta.TagDataActions.Clear;
 using TagSelecta.TagDataActions.Split;
+using TagSelecta.TagDataActions.Trim;
 
 namespace TagSelecta.Commands.Tests;
 
@@ -27,6 +28,17 @@ public class CompletionProviderTests
         var provider = CreateProvider();
         provider.GenerateCompletions([]);
         Assert.Contains(suffix, provider.GetCompletions(input, input.Length));
+    }
+
+    [Fact]
+    public void GetCompletions_TrimSuggestsStandardAndCustomFields()
+    {
+        var provider = new CompletionProvider([new TrimAction()], new MacroConfig());
+        provider.GenerateCompletions(["label"]);
+
+        Assert.Contains("ist", provider.GetCompletions("trim art", "trim art".Length));
+        Assert.Contains("bel", provider.GetCompletions("trim la", "trim la".Length));
+        Assert.Contains("y=", provider.GetCompletions("trim ke", "trim ke".Length));
     }
 
     [Fact]
