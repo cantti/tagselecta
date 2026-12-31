@@ -8,6 +8,45 @@ namespace TagSelecta.TagDataActions.Tests;
 
 public class TrimTests
 {
+    [Theory]
+    [InlineData("Reggae George \u200e", "Reggae George")]
+    [InlineData("\u200e Artist \u200e", "Artist")]
+    [InlineData("\u200f Artist \u200f", "Artist")]
+    [InlineData("\u200b Artist \u200b", "Artist")]
+    [InlineData("\ufeff Artist \ufeff", "Artist")]
+    [InlineData("\t\u200e \u200b\u00a0Artist\ufeff \u200f\r\n", "Artist")]
+    [InlineData(" Artist \u200e Name ", "Artist \u200e Name")]
+    [InlineData(" Artist\u200fName ", "Artist\u200fName")]
+    [InlineData(" Artist\u200bName ", "Artist\u200bName")]
+    [InlineData(" Artist\ufeffName ", "Artist\ufeffName")]
+    [InlineData("\u200cArtist\u200d", "\u200cArtist\u200d")]
+    [InlineData("Artist", "Artist")]
+    [InlineData("\u200e \u200f\u200b\ufeff", "")]
+    public async Task TrimInvisibleEdgeCharacters(string value, string expected)
+    {
+        ITagDataAction action = new TrimAction();
+        var tagData = new TagData();
+        tagData.SetValue(FieldName.Artist, value);
+        var item = new TestTarget("file.mp3", tagData);
+
+        await action.Execute(
+            new TagDataActionExecuteContext { Settings = new TrimSettings(), Target = item },
+            TestContext.Current.CancellationToken
+        );
+
+        var actual = item.GetCurrentTagDataCopy().GetValue(FieldName.Artist);
+        if (expected.Length == 0)
+        {
+            Assert.Empty(actual);
+        }
+        else
+        {
+            Assert.Equal(expected, Assert.Single(actual));
+        }
+
+        Assert.Equal([value], item.GetBackupTagDataCopy().GetValue(FieldName.Artist));
+    }
+
     [Fact]
     public async Task TrimTest()
     {

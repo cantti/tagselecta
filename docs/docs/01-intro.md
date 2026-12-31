@@ -32,7 +32,7 @@ The program is primarily designed for use in TUI mode. However, the CLI mode is 
 - `:embedpicture` to find and embed local front covers using configurable filename priorities
 - `:extractpicture` command to extract pictures to files
 - `:titlecase` command to convert all fields to title case
-- `:trim` to remove leading and trailing whitespace from all tag values
+- `:trim` to remove leading and trailing whitespace and selected invisible characters from all tag values
 - `:split` command to split artists, album artists, composers and genres
 - `:flacsplit` command to split FLAC images into tagged tracks using a CUE sheet and the system `flac` executable (writes immediately)
 - `:autotrack` command to set track number and track total based on file position in the directory

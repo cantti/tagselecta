@@ -27,7 +27,7 @@ and [TagLibSharp](https://github.com/mono/taglib-sharp) for tag manipulation.
 - `:embedpicture` to find and embed local front covers using configurable filename priorities
 - `:extractpicture` command to extract pictures to files
 - `:titlecase` command to convert all fields to title case
-- `:trim` to remove leading and trailing whitespace from all tag values
+- `:trim` to remove leading and trailing whitespace, zero-width spaces (U+200B), directional marks (U+200E/U+200F), and BOM characters (U+FEFF) from all tag values
 - `:split` command to split artists, album artists, composers and genres
 - `:flacsplit` command to split FLAC images into tagged tracks using a CUE sheet and the system `flac` executable (writes immediately)
 - `:autotrack` command to set track number and track total based on file position in the directory

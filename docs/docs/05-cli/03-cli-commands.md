@@ -182,6 +182,8 @@ OPTIONS:
 
 ### Trim command
 
+Removes whitespace and selected invisible characters from the edges of each tag value, preserving interior text. See [Trim whitespace](../03-usage/15-trim.md) for the supported characters and examples.
+
 ```
 DESCRIPTION:
 Trim leading and trailing whitespace from all tag values
