@@ -1,3 +1,4 @@
+using TagLib;
 using TagSelecta.Shared.Tagging;
 using TagSelecta.TagDataActions.Abstractions;
 using TagSelecta.TagDataActions.Clear;
@@ -7,6 +8,89 @@ namespace TagSelecta.TagDataActions.Tests;
 
 public class ClearTests
 {
+    [Theory]
+    [InlineData(false, false, true)]
+    [InlineData(true, false, false)]
+    [InlineData(false, true, false)]
+    [InlineData(true, true, false)]
+    public async Task ClearSelection_ControlsFieldsAndPictures(
+        bool title,
+        bool picture,
+        bool clearAll
+    )
+    {
+        ITagDataAction action = new ClearAction();
+        var settings = new ClearSettings
+        {
+            Title = title,
+            Picture = picture,
+            Yes = true,
+            NoRecursive = true,
+        };
+        var tagData = new TagData();
+        foreach (var field in FieldName.All())
+        {
+            tagData.SetValue(field, "Value");
+        }
+
+        tagData.SetValue("label", "Label");
+        var artwork = new TagPicture(new Picture { Data = new ByteVector(1, 2, 3) });
+        tagData.AddPicture(artwork);
+        var item = new TestTarget("file.mp3", tagData);
+        var token = TestContext.Current.CancellationToken;
+
+        await action.BeforeExecute(new ClearSettings { Album = true }, token);
+        await action.BeforeExecute(settings, token);
+        await action.Execute(
+            new TagDataActionExecuteContext { Settings = settings, Target = item },
+            token
+        );
+
+        var current = item.GetCurrentTagDataCopy();
+        foreach (var field in tagData.Fields)
+        {
+            if (clearAll || (title && field.Key == FieldName.Title))
+            {
+                Assert.Empty(current.GetValue(field.Key));
+            }
+            else
+            {
+                Assert.Equal(field.Text, current.GetValue(field.Key));
+            }
+        }
+
+        if (clearAll || picture)
+        {
+            Assert.Empty(current.Picture);
+        }
+        else
+        {
+            Assert.Same(artwork, Assert.Single(current.Picture));
+        }
+
+        Assert.True(TagDataComparer.AreEqual(tagData, item.GetBackupTagDataCopy()));
+    }
+
+    [Fact]
+    public async Task ClearMissingField_DoesNotClearEverything()
+    {
+        ITagDataAction action = new ClearAction();
+        var settings = new ClearSettings { Key = ["missing"] };
+        var tagData = new TagData();
+        tagData.SetValue(FieldName.Title, "Title");
+        tagData.AddPicture(new TagPicture(new Picture { Data = new ByteVector(1, 2, 3) }));
+        var item = new TestTarget("file.mp3", tagData);
+        var token = TestContext.Current.CancellationToken;
+
+        await action.BeforeExecute(settings, token);
+        await action.Execute(
+            new TagDataActionExecuteContext { Settings = settings, Target = item },
+            token
+        );
+
+        Assert.True(TagDataComparer.AreEqual(tagData, item.GetCurrentTagDataCopy()));
+    }
+
     [Fact]
     public async Task ClearTest()
     {

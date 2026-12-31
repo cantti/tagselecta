@@ -164,6 +164,8 @@ OPTIONS:
 
 ### Title case command
 
+By default, all fields are converted. Select fields with flags such as `--artist --title`, and use `--key label` for custom fields. Repeat `--key` to select multiple fields. Other fields are left unchanged. See [Convert tags to title case](../03-usage/09-titlecase.md) for examples.
+
 ```
 DESCRIPTION:
 Convert all fields to title case
@@ -178,6 +180,24 @@ OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
         --yes            Skip confirmation before writing changes to files
+        --album
+        --albumartist
+        --artist
+        --bpm
+        --comment
+        --composer
+        --conductor
+        --copyright
+        --date
+        --discnumber
+        --disctotal
+        --genre
+        --isrc
+        --publisher
+        --title
+        --tracknumber
+        --tracktotal
+    -k, --key
 ```
 
 ### Trim command
@@ -305,6 +325,8 @@ OPTIONS:
 ```
 
 ### Clear command
+
+With no field options, removes all text fields, including custom fields, and all artwork. Explicit selections affect only the selected fields: `--picture` alone removes only artwork, and `--title` alone removes only the title. See [Clear fields](../03-usage/04-clear.md) for examples.
 
 ```
 DESCRIPTION:

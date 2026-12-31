@@ -4,6 +4,8 @@ Short summaries from Git tags and commit history, newest first. Every existing v
 
 ## Unreleased
 
+- Make `clear` remove all text fields and artwork when no fields are specified; explicit selections still affect only the selected fields.
+- Add standard and custom field selection to `titlecase`, with TUI field-name completion; convert all fields when none are specified.
 - Add standard and custom field selection to `trim`, with TUI field-name completion; trim all fields when none are specified.
 - Add `Ctrl+F`/`Ctrl+B` cursor movement and `Ctrl+P`/`Ctrl+N` history navigation in command-input mode.
 - Ignore development and prerelease tags when bumping release versions.

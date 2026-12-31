@@ -21,16 +21,17 @@ public class ClearAction : ITagDataAction<ClearSettings>
     public Task Execute(TagDataActionExecuteContext<ClearSettings> context, CancellationToken token)
     {
         var tagData = context.Target.GetCurrentTagDataCopy();
+        var clearAll = _fieldsToRemove.Count == 0 && !context.Settings.Picture;
 
         foreach (var field in tagData.Fields)
         {
-            if (_fieldsToRemove.Contains(field.Key))
+            if (clearAll || _fieldsToRemove.Contains(field.Key))
             {
                 tagData.SetValue(field.Key, "");
             }
         }
 
-        if (context.Settings.Picture)
+        if (clearAll || context.Settings.Picture)
         {
             tagData.ClearPicture();
         }
