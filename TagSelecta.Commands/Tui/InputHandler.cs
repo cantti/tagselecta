@@ -57,27 +57,16 @@ public class InputHandler(HotkeyMap hotkeys, ICompletionProvider completionProvi
 
     private string? HandleCommandMode(ConsoleKeyInfo key)
     {
-        if (key.Modifiers.HasFlag(ConsoleModifiers.Control))
-        {
-            var navigationKey = key.Key switch
-            {
-                ConsoleKey.F => ConsoleKey.RightArrow,
-                ConsoleKey.B => ConsoleKey.LeftArrow,
-                ConsoleKey.P => ConsoleKey.UpArrow,
-                ConsoleKey.N => ConsoleKey.DownArrow,
-                _ => key.Key,
-            };
-
-            if (navigationKey != key.Key)
-            {
-                key = new ConsoleKeyInfo('\0', navigationKey, false, false, false);
-            }
-        }
+        var control = key.Modifiers.HasFlag(ConsoleModifiers.Control);
 
         // ctrl+space => complete or cycle through completions
+        // unix consoles decode the ctrl+space nul byte as ctrl+2
         if (
-            key.Modifiers.HasFlag(ConsoleModifiers.Control)
-            && (key.Key == ConsoleKey.Spacebar || key.KeyChar == '\0')
+            control
+            && (
+                key.Key == ConsoleKey.Spacebar
+                || (key.Key is (ConsoleKey)0 or ConsoleKey.D2 && key.KeyChar == '\0')
+            )
         )
         {
             if (_completions.Count == 0)
@@ -111,7 +100,7 @@ public class InputHandler(HotkeyMap hotkeys, ICompletionProvider completionProvi
             return text;
         }
 
-        if (key.Key == ConsoleKey.LeftArrow)
+        if (key.Key == ConsoleKey.LeftArrow || (control && key.Key == ConsoleKey.B))
         {
             if (CursorPos > 0)
             {
@@ -121,7 +110,7 @@ public class InputHandler(HotkeyMap hotkeys, ICompletionProvider completionProvi
             return null;
         }
 
-        if (key.Key == ConsoleKey.RightArrow)
+        if (key.Key == ConsoleKey.RightArrow || (control && key.Key == ConsoleKey.F))
         {
             if (CursorPos < Input.Length)
             {
@@ -165,13 +154,13 @@ public class InputHandler(HotkeyMap hotkeys, ICompletionProvider completionProvi
             return null;
         }
 
-        if (key.Key == ConsoleKey.UpArrow)
+        if (key.Key == ConsoleKey.UpArrow || (control && key.Key == ConsoleKey.P))
         {
             NavigateHistoryUp();
             return null;
         }
 
-        if (key.Key == ConsoleKey.DownArrow)
+        if (key.Key == ConsoleKey.DownArrow || (control && key.Key == ConsoleKey.N))
         {
             NavigateHistoryDown();
             return null;
