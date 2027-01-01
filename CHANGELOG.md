@@ -4,19 +4,9 @@ Short summaries from Git tags and commit history, newest first. Every existing v
 
 ## Unreleased
 
-- Add a portable agent skill for inspecting and updating metadata with previews and approval before saving.
-- Fix CLI `split` defaults and show the separators in the option description.
-- **Breaking:** remove `--yes` and CLI save confirmations. Actions save immediately unless `--dry-run` is used.
-- Add CLI dry runs for tag-only actions, including artwork changes and release imports, with shared text/JSON output and nonzero exit codes for file errors.
-- Add read-only CLI metadata inspection with JSON output, artwork descriptions, and per-file error messages.
-- Make `clear` remove all text fields and artwork when no fields are specified; explicit selections still affect only the selected fields.
-- Add standard and custom field selection to `titlecase`, with TUI field-name completion; convert all fields when none are specified.
-- Add standard and custom field selection to `trim`, with TUI field-name completion; trim all fields when none are specified.
-- Add `Ctrl+F`/`Ctrl+B` cursor movement and `Ctrl+P`/`Ctrl+N` history navigation in command-input mode.
-- Ignore development and prerelease tags when bumping release versions.
-
 ## 3.x
 
+- **3.3.0**: Added an AI agent skill and guide, JSON metadata inspection, and dry-run previews for tag-only actions; field selection for `trim`/`titlecase`, improved invisible-character trimming, CLI `split` defaults, command-input navigation shortcuts, and release-version filtering. **Breaking:** removed `--yes` and CLI save confirmations; actions save immediately unless `--dry-run` is used. `clear` without fields now removes all tags and artwork.
 - **3.2.0**: Added `embedpicture`, `trim`, and CUE-based `flacsplit`; configurable FLAC executable, action status messages, development builds, and refreshed docs.
 - **3.1.0**: Lower memory usage, startup filtering, and directory navigation shortcuts.
 - **3.0.1**: Show the keymap shortcut in the default status panel.
