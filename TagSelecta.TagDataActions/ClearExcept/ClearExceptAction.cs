@@ -5,6 +5,7 @@ namespace TagSelecta.TagDataActions.ClearExcept;
 
 [TagDataActionInfo(
     "clearexcept",
+    SupportsDryRun = true,
     AllowRemainingArguments = true,
     FieldNameCompletion = FieldNameCompletion.Boolean
 )]

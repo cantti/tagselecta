@@ -4,6 +4,9 @@ Short summaries from Git tags and commit history, newest first. Every existing v
 
 ## Unreleased
 
+- Fix CLI `split` defaults and show the separators in the option description.
+- **Breaking:** remove `--yes` and CLI save confirmations. Actions save immediately unless `--dry-run` is used.
+- Add CLI dry runs for tag-only actions, including artwork changes and release imports, with shared text/JSON output and nonzero exit codes for file errors.
 - Add read-only CLI metadata inspection with JSON output, artwork descriptions, and per-file error messages.
 - Make `clear` remove all text fields and artwork when no fields are specified; explicit selections still affect only the selected fields.
 - Add standard and custom field selection to `titlecase`, with TUI field-name completion; convert all fields when none are specified.

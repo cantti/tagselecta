@@ -99,7 +99,7 @@ public class TitleCaseTests
         ITagDataAction action = new TitleCaseAction();
         var token = TestContext.Current.CancellationToken;
         await action.BeforeExecute(new TitleCaseSettings { Artist = true }, token);
-        var settings = new TitleCaseSettings { Yes = true, NoRecursive = true };
+        var settings = new TitleCaseSettings { NoRecursive = true };
         var tagData = new TagData();
         tagData.SetValue(FieldName.Title, "test title");
         tagData.SetValue("label", "test label");

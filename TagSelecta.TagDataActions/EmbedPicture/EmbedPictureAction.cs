@@ -7,7 +7,7 @@ using TagSelecta.TagDataActions.Abstractions;
 
 namespace TagSelecta.TagDataActions.EmbedPicture;
 
-[TagDataActionInfo("embedpicture")]
+[TagDataActionInfo("embedpicture", SupportsDryRun = true)]
 public class EmbedPictureAction(IFileSystem fs, EmbedPictureConfig config)
     : ITagDataAction<EmbedPictureSettings>
 {

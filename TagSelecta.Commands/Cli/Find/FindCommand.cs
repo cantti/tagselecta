@@ -8,6 +8,18 @@ namespace TagSelecta.Commands.Cli.Find;
 public class FindCommand(IAnsiConsole console, IAudioFileScanner audioFileScanner)
     : Command<FindSettings>
 {
+    public override ValidationResult Validate(CommandContext context, FindSettings settings)
+    {
+        if (settings.Json || settings.DryRun)
+        {
+            return ValidationResult.Error(
+                "Find does not support --json or --dry-run. Use inspect to read JSON metadata."
+            );
+        }
+
+        return base.Validate(context, settings);
+    }
+
     public override int Execute(CommandContext context, FindSettings settings, CancellationToken ct)
     {
         var files = audioFileScanner.SearchAndRead(settings.Path, !settings.NoRecursive, ct);

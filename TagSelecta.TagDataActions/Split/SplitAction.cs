@@ -3,7 +3,7 @@ using TagSelecta.TagDataActions.Abstractions;
 
 namespace TagSelecta.TagDataActions.Split;
 
-[TagDataActionInfo("split")]
+[TagDataActionInfo("split", SupportsDryRun = true)]
 public class SplitAction : ITagDataAction<SplitSettings>
 {
     public Task<bool> BeforeExecute(SplitSettings settings, CancellationToken token)

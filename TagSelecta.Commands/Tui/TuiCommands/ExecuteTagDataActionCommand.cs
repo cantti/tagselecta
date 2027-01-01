@@ -34,6 +34,11 @@ public class ExecuteTagDataActionCommand(ITagDataActionFactory actionFactory) : 
             actionAttr.AllowRemainingArguments
         );
 
+        if (settings.DryRun || settings.Json)
+        {
+            throw new TagSelectaException("The --dry-run and --json options are CLI-only.");
+        }
+
         if (!await action.BeforeExecute(settings, token))
         {
             return;

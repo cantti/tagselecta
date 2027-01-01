@@ -9,7 +9,7 @@ using TagSelecta.TagDataActions.MusicBrainz.MusicBrainzApi;
 
 namespace TagSelecta.TagDataActions.MusicBrainz;
 
-[TagDataActionInfo("musicbrainz", "mb")]
+[TagDataActionInfo("musicbrainz", "mb", SupportsDryRun = true)]
 public class MusicBrainzAction : ITagDataAction<MusicBrainzSettings>
 {
     private readonly IDownloader _downloader;

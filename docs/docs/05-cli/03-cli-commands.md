@@ -1,5 +1,7 @@
 # CLI commands
 
+CLI actions save immediately without confirmation. For tag-only actions, use [`--dry-run`](05-dry-run.md) to preview changes without saving. Add `--json` for before/after JSON output.
+
 <!-- start:cli-help -->
 ### Help command
 
@@ -64,7 +66,6 @@ ARGUMENTS:
 OPTIONS:
     -h, --help            Prints help information
         --norecursive     Do not scan subdirectories
-        --yes             Skip confirmation before writing changes to files
         --album           Album name
         --albumartist     One or more album artists. Multiple values can be
                           provided using a ';' separator
@@ -113,7 +114,6 @@ ARGUMENTS:
 OPTIONS:
     -h, --help              Prints help information
         --norecursive       Do not scan subdirectories
-        --yes               Skip confirmation before writing changes to files
     -t, --template          Template. For example: {{ tracknumber }} - {{ title
                             }}.{{ ext }}. Required
     -k, --keepemptydirs     Keep empty directories
@@ -133,13 +133,11 @@ ARGUMENTS:
     <path>
 
 OPTIONS:
-                         DEFAULT
-    -h, --help                                  Prints help information
-        --norecursive                           Do not scan subdirectories
-        --yes                                   Skip confirmation before writing
-                                                changes to files
-    -s, --separator      [",", ";", "feat."]    Separator. Can be used multiple
-                                                times
+    -h, --help           Prints help information
+        --norecursive    Do not scan subdirectories
+        --dry-run        Preview tag changes without writing files (supported actions only)
+        --json           Output JSON (inspect or with --dry-run)
+    -s, --separator      Separator. Can be repeated. Defaults: ',', ';', 'feat.'
 ```
 
 ### FLAC split command
@@ -157,7 +155,6 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
-        --yes            Skip confirmation before writing changes to files
     -c, --cue            CUE sheet path, relative to the source file directory.
                          By default, find a matching sidecar CUE sheet.
                          Splitting writes files immediately
@@ -180,7 +177,6 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
-        --yes            Skip confirmation before writing changes to files
         --album
         --albumartist
         --artist
@@ -220,7 +216,6 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
-        --yes            Skip confirmation before writing changes to files
         --album
         --albumartist
         --artist
@@ -256,7 +251,6 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
-        --yes            Skip confirmation before writing changes to files
         --keepdisk       Keep disc number and disc total
 ```
 
@@ -279,7 +273,6 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
-        --yes            Skip confirmation before writing changes to files
     -q, --query          Find query
 ```
 
@@ -303,7 +296,6 @@ ARGUMENTS:
 OPTIONS:
     -h, --help            Prints help information
         --norecursive     Do not scan subdirectories
-        --yes             Skip confirmation before writing changes to files
         --json            Output JSON without console formatting
 ```
 
@@ -326,7 +318,6 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
-        --yes            Skip confirmation before writing changes to files
     -r, --release        Discogs release or master URL. Required
 ```
 
@@ -345,7 +336,6 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
-        --yes            Skip confirmation before writing changes to files
     -r, --release        MusicBrainz release URL or release id. Required
 ```
 
@@ -369,7 +359,6 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
-        --yes            Skip confirmation before writing changes to files
         --album
         --albumartist
         --artist
@@ -409,7 +398,6 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
-        --yes            Skip confirmation before writing changes to files
         --album
         --albumartist
         --artist
@@ -446,7 +434,6 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
-        --yes            Skip confirmation before writing changes to files
     -t, --type           Types of pictures to extract. Multiple entries can be
                          provided using a ';' separator.
                          Common types: FrontCover, BackCover, Artist, Other
@@ -470,7 +457,6 @@ ARGUMENTS:
 OPTIONS:
     -h, --help            Prints help information
         --norecursive     Do not scan subdirectories
-        --yes             Skip confirmation before writing changes to files
         --skipifexists    Skip files that already have an embedded front cover.
                           By default, replace only the front cover and preserve
                           other pictures

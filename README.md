@@ -196,6 +196,8 @@ Most commands and options have aliases. For example, `:e` is an alias for `:edit
 
 CLI mode is useful for scripts and quick edits.
 
+CLI actions save immediately without confirmation. Use `--dry-run` with supported actions to preview changes instead.
+
 Read metadata without making changes:
 
 ```sh
@@ -203,6 +205,14 @@ tagselecta inspect /music/album --json
 ```
 
 See the [inspection reference](docs/docs/05-cli/04-inspect.md) for the JSON response and error handling.
+
+Preview tag changes without saving:
+
+```sh
+tagselecta edit song.mp3 --title "New title" --dry-run --json
+```
+
+Tag-only actions support [dry-run previews](docs/docs/05-cli/05-dry-run.md), including artwork updates and release imports.
 
 Basic syntax:
 

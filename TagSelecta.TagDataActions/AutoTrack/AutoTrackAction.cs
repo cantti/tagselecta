@@ -4,7 +4,7 @@ using TagSelecta.TagDataActions.Abstractions;
 
 namespace TagSelecta.TagDataActions.AutoTrack;
 
-[TagDataActionInfo("autotrack")]
+[TagDataActionInfo("autotrack", SupportsDryRun = true)]
 public class AutoTrackAction(IAudioFileScanner fileScanner) : ITagDataAction<AutoTrackSettings>
 {
     public Task<bool> BeforeExecute(AutoTrackSettings settings, CancellationToken token)

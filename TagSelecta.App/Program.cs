@@ -26,6 +26,9 @@ internal class Program
         var app = new CommandApp(new TypeRegistrar(services));
         app.Configure(config =>
         {
+            // todo: valiadate if we need it
+            // config.Settings.StrictParsing = true;
+
             if (appConfig.General.Debug)
             {
                 config.PropagateExceptions();

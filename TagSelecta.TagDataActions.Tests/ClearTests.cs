@@ -24,7 +24,6 @@ public class ClearTests
         {
             Title = title,
             Picture = picture,
-            Yes = true,
             NoRecursive = true,
         };
         var tagData = new TagData();

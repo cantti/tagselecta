@@ -7,6 +7,7 @@ namespace TagSelecta.TagDataActions.TitleCase;
 
 [TagDataActionInfo(
     "titlecase",
+    SupportsDryRun = true,
     AllowRemainingArguments = true,
     FieldNameCompletion = FieldNameCompletion.Boolean
 )]

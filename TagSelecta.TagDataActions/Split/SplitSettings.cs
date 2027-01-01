@@ -7,7 +7,6 @@ namespace TagSelecta.TagDataActions.Split;
 public class SplitSettings : TagDataActionSettings
 {
     [CommandOption("--separator|-s")]
-    [Description("Separator. Can be used multiple times.")]
-    [DefaultValue("[\",\", \";\", \"feat.\"]")]
+    [Description("Separator. Can be repeated. Defaults: ',', ';', 'feat.'.")]
     public string[] Separator { get; set; } = [",", ";", "feat."];
 }

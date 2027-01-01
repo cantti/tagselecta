@@ -12,7 +12,11 @@ public abstract class TagDataActionSettings : CommandSettings
     [Description("Do not scan subdirectories.")]
     public bool NoRecursive { get; set; }
 
-    [CommandOption("--yes")]
-    [Description("Skip confirmation before writing changes to files.")]
-    public bool Yes { get; set; }
+    [CommandOption("--dry-run")]
+    [Description("Preview tag changes without writing files (supported actions only).")]
+    public bool DryRun { get; set; }
+
+    [CommandOption("--json")]
+    [Description("Output JSON (inspect or with --dry-run).")]
+    public bool Json { get; set; }
 }

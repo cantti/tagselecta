@@ -6,6 +6,7 @@ public class TagDataActionInfoAttribute(string name, string? alias = null) : Att
     public string Name { get; } = name;
     public string? Alias { get; } = alias;
     public bool AllowRemainingArguments { get; set; }
+    public bool SupportsDryRun { get; set; }
     public FieldNameCompletion FieldNameCompletion { get; set; } = FieldNameCompletion.Disabled;
 }
 

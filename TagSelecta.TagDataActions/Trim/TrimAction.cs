@@ -5,6 +5,7 @@ namespace TagSelecta.TagDataActions.Trim;
 
 [TagDataActionInfo(
     "trim",
+    SupportsDryRun = true,
     AllowRemainingArguments = true,
     FieldNameCompletion = FieldNameCompletion.Boolean
 )]

@@ -5,6 +5,7 @@ namespace TagSelecta.TagDataActions.Clear;
 
 [TagDataActionInfo(
     "clear",
+    SupportsDryRun = true,
     AllowRemainingArguments = true,
     FieldNameCompletion = FieldNameCompletion.Boolean
 )]

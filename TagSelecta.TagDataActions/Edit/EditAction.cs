@@ -11,6 +11,7 @@ namespace TagSelecta.TagDataActions.Edit;
 [TagDataActionInfo(
     "edit",
     "e",
+    SupportsDryRun = true,
     AllowRemainingArguments = true,
     FieldNameCompletion = FieldNameCompletion.String
 )]

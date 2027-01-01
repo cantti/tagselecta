@@ -38,24 +38,15 @@ public class CompletionProvider : ICompletionProvider
             foreach (var prop in settingsProps)
             {
                 var attr = prop.GetCustomAttribute<CommandOptionAttribute>();
-                if (attr is null)
+                // shared options such as json and dry-run are cli-only, so hide them in the tui
+                if (attr is null || prop.DeclaringType == typeof(TagDataActionSettings))
                 {
                     continue;
                 }
 
-                // use only long names for option completion and ignore "yes"
+                // suggest full names; boolean options are flags rather than key=value pairs
                 options.AddRange(
-                    attr.LongNames.Where(x =>
-                            !x.Equals(
-                                nameof(TagDataActionSettings.Yes),
-                                StringComparison.CurrentCultureIgnoreCase
-                            )
-                            && !x.Equals(
-                                nameof(TagDataActionSettings.NoRecursive),
-                                StringComparison.CurrentCultureIgnoreCase
-                            )
-                        )
-                        .Select(x => new OptionSpec(x, prop.PropertyType == typeof(bool)))
+                    attr.LongNames.Select(x => new OptionSpec(x, prop.PropertyType == typeof(bool)))
                 );
             }
 

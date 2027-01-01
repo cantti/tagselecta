@@ -101,11 +101,6 @@ public class TuiApp(
 
             BindHotkeys();
 
-            if (!ValidateOptions(context))
-            {
-                return 1;
-            }
-
             AltScreen.Enter();
 
             var scannerResult = audioFileScanner.SearchAndRead(
@@ -332,26 +327,6 @@ public class TuiApp(
         );
         var layout = new Layout("root").SplitRows(children.ToArray());
         return layout;
-    }
-
-    private bool ValidateOptions(CommandContext context)
-    {
-        var unknownOptions = context
-            .Remaining.Parsed.Select(kvp => kvp.Key)
-            .Concat(context.Remaining.Raw)
-            .ToList();
-        if (unknownOptions.Count != 0)
-        {
-            console.MarkupLine("[red]Unknown option(s) provided:[/]");
-            foreach (var option in unknownOptions)
-            {
-                console.WriteLine($"  {option}", new Style(Color.Yellow));
-            }
-
-            return false;
-        }
-
-        return true;
     }
 
     private void BindHotkeys()

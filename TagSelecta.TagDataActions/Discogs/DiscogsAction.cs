@@ -9,7 +9,7 @@ using TagSelecta.TagDataActions.Discogs.DiscogsApi.ReleaseModels;
 
 namespace TagSelecta.TagDataActions.Discogs;
 
-[TagDataActionInfo("discogs")]
+[TagDataActionInfo("discogs", SupportsDryRun = true)]
 public class DiscogsAction : ITagDataAction<DiscogsSettings>
 {
     private readonly IDiscogsApi _discogsApi;
