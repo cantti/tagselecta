@@ -10,6 +10,8 @@ TagSelecta is a cross-platform, opinionated command-line tool for managing audio
 
 The tool supports two modes: interactive UI (TUI) and command-line interface (CLI).
 
+Prefer plain-language requests? Use the optional [AI agent skill](03-ai-agents.md) to inspect metadata, suggest corrections, and preview changes before saving.
+
 Run `tagselecta` to open the TUI in the current directory, or `tagselecta <path>` to open a file or directory. `tagselecta ui <path>` also works.
 
 To execute commands from the CLI, run `tagselecta <command> <path>`.
@@ -27,6 +29,7 @@ The program is primarily designed for use in TUI mode. However, the CLI mode is 
 ## Features
 
 - CLI and TUI modes
+- Agent skill for natural-language metadata cleanup with previews and approval
 - `:edit` command to read and write tags
 - `:move` command to move and rename files
 - `:embedpicture` to find and embed local front covers using configurable filename priorities

@@ -4,6 +4,7 @@ Short summaries from Git tags and commit history, newest first. Every existing v
 
 ## Unreleased
 
+- Add a portable agent skill for inspecting and updating metadata with previews and approval before saving.
 - Fix CLI `split` defaults and show the separators in the option description.
 - **Breaking:** remove `--yes` and CLI save confirmations. Actions save immediately unless `--dry-run` is used.
 - Add CLI dry runs for tag-only actions, including artwork changes and release imports, with shared text/JSON output and nonzero exit codes for file errors.
