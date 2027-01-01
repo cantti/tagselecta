@@ -34,7 +34,8 @@ COMMANDS:
     autotrack <path>         Auto track
     move <path>              Move (rename) files to another directory
     find <path>              Find files by metadata
-    inspect <path>           Inspect metadata without modifying files; supports JSON
+    inspect <path>           Inspect metadata without modifying files. Use
+                             --json for structured output
     musicbrainz <path>       Update album from a MusicBrainz release URL or
                              release ID
     clearexcept <path>       Clear all tag fields except the specified ones and
@@ -66,6 +67,9 @@ ARGUMENTS:
 OPTIONS:
     -h, --help            Prints help information
         --norecursive     Do not scan subdirectories
+        --dry-run         Preview tag changes without writing files (supported
+                          actions only)
+        --json            Output JSON (inspect or with --dry-run)
         --album           Album name
         --albumartist     One or more album artists. Multiple values can be
                           provided using a ';' separator
@@ -114,6 +118,9 @@ ARGUMENTS:
 OPTIONS:
     -h, --help              Prints help information
         --norecursive       Do not scan subdirectories
+        --dry-run           Preview tag changes without writing files (supported
+                            actions only)
+        --json              Output JSON (inspect or with --dry-run)
     -t, --template          Template. For example: {{ tracknumber }} - {{ title
                             }}.{{ ext }}. Required
     -k, --keepemptydirs     Keep empty directories
@@ -135,7 +142,8 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
-        --dry-run        Preview tag changes without writing files (supported actions only)
+        --dry-run        Preview tag changes without writing files (supported
+                         actions only)
         --json           Output JSON (inspect or with --dry-run)
     -s, --separator      Separator. Can be repeated. Defaults: ',', ';', 'feat.'
 ```
@@ -155,14 +163,15 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
+        --dry-run        Preview tag changes without writing files (supported
+                         actions only)
+        --json           Output JSON (inspect or with --dry-run)
     -c, --cue            CUE sheet path, relative to the source file directory.
                          By default, find a matching sidecar CUE sheet.
                          Splitting writes files immediately
 ```
 
 ### Title case command
-
-By default, all fields are converted. Select fields with flags such as `--artist --title`, and use `--key label` for custom fields. Repeat `--key` to select multiple fields. Other fields are left unchanged. See [Convert tags to title case](../03-usage/09-titlecase.md) for examples.
 
 ```
 DESCRIPTION:
@@ -177,6 +186,9 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
+        --dry-run        Preview tag changes without writing files (supported
+                         actions only)
+        --json           Output JSON (inspect or with --dry-run)
         --album
         --albumartist
         --artist
@@ -199,10 +211,6 @@ OPTIONS:
 
 ### Trim command
 
-Removes whitespace and selected invisible characters from the edges of each tag value, preserving interior text. See [Trim whitespace](../03-usage/15-trim.md) for the supported characters and examples.
-
-By default, all fields are trimmed. Select fields with flags such as `--artist --title`, and use `--key label` for custom fields. Repeat `--key` to select multiple fields. Other fields are left unchanged.
-
 ```
 DESCRIPTION:
 Trim leading and trailing whitespace from all tag values
@@ -216,6 +224,9 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
+        --dry-run        Preview tag changes without writing files (supported
+                         actions only)
+        --json           Output JSON (inspect or with --dry-run)
         --album
         --albumartist
         --artist
@@ -251,6 +262,9 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
+        --dry-run        Preview tag changes without writing files (supported
+                         actions only)
+        --json           Output JSON (inspect or with --dry-run)
         --keepdisk       Keep disc number and disc total
 ```
 
@@ -273,30 +287,10 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
+        --dry-run        Preview tag changes without writing files (supported
+                         actions only)
+        --json           Output JSON (inspect or with --dry-run)
     -q, --query          Find query
-```
-
-### Inspect command
-
-Read metadata without modifying files. See [Inspect metadata](04-inspect.md) for examples.
-
-```text
-DESCRIPTION:
-Inspect metadata without modifying files. Use --json for structured output
-
-USAGE:
-    tagselecta inspect <path> [OPTIONS]
-
-EXAMPLES:
-    tagselecta inspect . --json
-
-ARGUMENTS:
-    <path>
-
-OPTIONS:
-    -h, --help            Prints help information
-        --norecursive     Do not scan subdirectories
-        --json            Output JSON without console formatting
 ```
 
 ### Discogs command
@@ -318,6 +312,9 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
+        --dry-run        Preview tag changes without writing files (supported
+                         actions only)
+        --json           Output JSON (inspect or with --dry-run)
     -r, --release        Discogs release or master URL. Required
 ```
 
@@ -336,12 +333,13 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
+        --dry-run        Preview tag changes without writing files (supported
+                         actions only)
+        --json           Output JSON (inspect or with --dry-run)
     -r, --release        MusicBrainz release URL or release id. Required
 ```
 
 ### Clear command
-
-With no field options, removes all text fields, including custom fields, and all artwork. Explicit selections affect only the selected fields: `--picture` alone removes only artwork, and `--title` alone removes only the title. See [Clear fields](../03-usage/04-clear.md) for examples.
 
 ```
 DESCRIPTION:
@@ -359,6 +357,9 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
+        --dry-run        Preview tag changes without writing files (supported
+                         actions only)
+        --json           Output JSON (inspect or with --dry-run)
         --album
         --albumartist
         --artist
@@ -398,6 +399,9 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
+        --dry-run        Preview tag changes without writing files (supported
+                         actions only)
+        --json           Output JSON (inspect or with --dry-run)
         --album
         --albumartist
         --artist
@@ -434,6 +438,9 @@ ARGUMENTS:
 OPTIONS:
     -h, --help           Prints help information
         --norecursive    Do not scan subdirectories
+        --dry-run        Preview tag changes without writing files (supported
+                         actions only)
+        --json           Output JSON (inspect or with --dry-run)
     -t, --type           Types of pictures to extract. Multiple entries can be
                          provided using a ';' separator.
                          Common types: FrontCover, BackCover, Artist, Other
@@ -457,6 +464,9 @@ ARGUMENTS:
 OPTIONS:
     -h, --help            Prints help information
         --norecursive     Do not scan subdirectories
+        --dry-run         Preview tag changes without writing files (supported
+                          actions only)
+        --json            Output JSON (inspect or with --dry-run)
         --skipifexists    Skip files that already have an embedded front cover.
                           By default, replace only the front cover and preserve
                           other pictures
