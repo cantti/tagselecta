@@ -69,7 +69,7 @@ public class FlacSplitAction(ITagger tagger, IFileSystem fs, FlacSplitConfig con
             var tags = context.Target.GetCurrentTagDataCopy();
             foreach (var field in sheet.Album.Fields)
             {
-                tags.SetValue(field.Key, field.Text);
+                tags.SetValue(field.Key, field.Value);
             }
             // default track artist to album performer; track metadata overrides it below
             if (sheet.Album.GetValue(FieldName.AlbumArtist).Count > 0)
@@ -83,7 +83,7 @@ public class FlacSplitAction(ITagger tagger, IFileSystem fs, FlacSplitConfig con
             tags.RemoveField("replaygain_track_peak");
             foreach (var field in track.Tags.Fields)
             {
-                tags.SetValue(field.Key, field.Text);
+                tags.SetValue(field.Key, field.Value);
             }
             tags.SetValue(
                 FieldName.TrackNumber,

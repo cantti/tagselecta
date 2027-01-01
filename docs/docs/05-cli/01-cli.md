@@ -15,6 +15,7 @@ tagselecta edit song.mp3 --artist '{{ artist | regex.replace "^VA$" "Various Art
 tagselecta discogs . --release https://www.discogs.com/release/4202979-King-Tubby-Dub-From-The-Roots
 tagselecta embedpicture . --skipifexists
 tagselecta trim .
+tagselecta inspect . --json
 tagselecta flacsplit album.flac --cue album.cue
 ```
 
@@ -27,5 +28,7 @@ tagselecta find . --query "{{ title | string.downcase | string.contains 'dub' }}
 ```
 
 Run `tagselecta --help` for the command list or `tagselecta <command> --help` for options. See the [CLI reference](03-cli-commands.md) for all commands, including artwork import/extraction, FLAC splitting, trimming, tag cleanup, and release metadata imports.
+
+Use [`inspect`](04-inspect.md) to read metadata without making changes. Its `--json` mode provides machine-readable results, artwork descriptions, and per-file errors for scripts and agents.
 
 To open the TUI instead, run `tagselecta`, `tagselecta <path>`, or `tagselecta ui <path>`. TUI startup options include `--no-recursive` and `--filter`; see [getting started](../03-usage/01-get-started.md).

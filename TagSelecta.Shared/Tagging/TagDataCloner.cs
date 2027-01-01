@@ -7,7 +7,7 @@ public static class TagDataCloner
         var clone = new TagData();
         foreach (var field in source.Fields)
         {
-            clone.SetValue(field.Key, field.Text);
+            clone.SetValue(field.Key, field.Value);
         }
         foreach (var picture in source.Picture)
         {

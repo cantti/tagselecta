@@ -25,9 +25,9 @@ internal static class TagDataComparison
         )
         {
             var value1 = ListToStr(
-                backupTagData.Fields.SingleOrDefault(x => x.Key == key)?.Text ?? []
+                backupTagData.Fields.SingleOrDefault(x => x.Key == key)?.Value ?? []
             );
-            var value2 = ListToStr(tagData.Fields.SingleOrDefault(x => x.Key == key)?.Text ?? []);
+            var value2 = ListToStr(tagData.Fields.SingleOrDefault(x => x.Key == key)?.Value ?? []);
             AddField(key, value1, value2, value1 == value2);
         }
 

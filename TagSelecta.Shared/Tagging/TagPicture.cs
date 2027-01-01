@@ -1,3 +1,4 @@
+using System.Text.Json.Serialization;
 using TagLib;
 
 namespace TagSelecta.Shared.Tagging;
@@ -23,6 +24,10 @@ public sealed class TagPicture
 
     public string Description { get; }
 
+    public int SizeBytes => _data.Count;
+
+    // todo: not the best to put here
+    [JsonIgnore]
     public IReadOnlyList<byte> Data => _data;
 
     public Picture ToTagLibPicture()

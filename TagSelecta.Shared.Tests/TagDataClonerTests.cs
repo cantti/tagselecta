@@ -76,8 +76,8 @@ public class TagDataClonerTests
         {
             Assert.NotSame(original.Fields[i], clone.Fields[i]);
             Assert.Equal(original.Fields[i].Key, clone.Fields[i].Key);
-            Assert.Equal(original.Fields[i].Text, clone.Fields[i].Text);
-            Assert.NotSame(original.Fields[i].Text, clone.Fields[i].Text);
+            Assert.Equal(original.Fields[i].Value, clone.Fields[i].Value);
+            Assert.NotSame(original.Fields[i].Value, clone.Fields[i].Value);
         }
     }
 }

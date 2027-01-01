@@ -12,9 +12,9 @@ public class TagFieldTests
 
         values[0] = "changed";
         Assert.Equal("artist", field.Key);
-        Assert.Equal(["original"], field.Text);
-        Assert.False(field.Text is string[]);
-        Assert.Throws<NotSupportedException>(() => ((IList<string>)field.Text)[0] = "changed");
+        Assert.Equal(["original"], field.Value);
+        Assert.False(field.Value is string[]);
+        Assert.Throws<NotSupportedException>(() => ((IList<string>)field.Value)[0] = "changed");
     }
 
     [Fact]
@@ -27,12 +27,12 @@ public class TagFieldTests
         var result = data.GetValue("artist");
 
         values[0] = "changed";
-        Assert.Throws<NotSupportedException>(() => ((IList<string>)field.Text)[0] = "changed");
+        Assert.Throws<NotSupportedException>(() => ((IList<string>)field.Value)[0] = "changed");
         Assert.Throws<NotSupportedException>(() => ((IList<string>)result)[0] = "changed");
         Assert.Equal(["original"], data.GetValue("artist"));
 
         data.SetValue("artist", "replacement");
-        Assert.Equal(["original"], field.Text);
+        Assert.Equal(["original"], field.Value);
         Assert.Equal(["original"], result);
         Assert.Equal(["replacement"], data.GetValue("artist"));
         Assert.Empty(data.GetValue("missing"));

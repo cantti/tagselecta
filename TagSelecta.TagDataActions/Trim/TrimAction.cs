@@ -25,7 +25,7 @@ public class TrimAction : ITagDataAction<TrimSettings>
         {
             if (_fieldsToTrim.Count == 0 || _fieldsToTrim.Contains(field.Key))
             {
-                tagData.SetValue(field.Key, field.Text.Select(TrimValue));
+                tagData.SetValue(field.Key, field.Value.Select(TrimValue));
             }
         }
 

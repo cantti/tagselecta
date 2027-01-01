@@ -55,7 +55,7 @@ public class FlacOggTagDataProcessor : TagDataProcessor
 
         foreach (var field in data.Fields)
         {
-            _xiph.SetField(field.Key, field.Text.ToArray());
+            _xiph.SetField(field.Key, field.Value.ToArray());
         }
 
         var pictures = data.Picture.Select(p => p.ToTagLibPicture()).ToArray<IPicture>();

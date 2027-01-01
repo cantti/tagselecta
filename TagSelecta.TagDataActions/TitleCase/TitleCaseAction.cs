@@ -30,7 +30,7 @@ public class TitleCaseAction : ITagDataAction<TitleCaseSettings>
         {
             if (_fieldsToTitleCase.Count == 0 || _fieldsToTitleCase.Contains(field.Key))
             {
-                tagData.SetValue(field.Key, field.Text.Select(ToTitleCase).ToList());
+                tagData.SetValue(field.Key, field.Value.Select(ToTitleCase).ToList());
             }
         }
 

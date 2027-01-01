@@ -82,7 +82,7 @@ public static class TagDataComparer
 
         for (var i = 0; i < a.Count; i++)
         {
-            if (a[i].Key != b[i].Key || !a[i].Text.SequenceEqual(b[i].Text))
+            if (a[i].Key != b[i].Key || !a[i].Value.SequenceEqual(b[i].Value))
             {
                 return false;
             }

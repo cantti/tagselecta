@@ -95,7 +95,7 @@ public class Id3TagDataProcessor : TagDataProcessor
         ClearUserTextFrames();
         foreach (var field in data.Fields.Where(f => !FieldName.All().Contains(f.Key)))
         {
-            WriteUserText(field.Key, field.Text.JoinTagValues());
+            WriteUserText(field.Key, field.Value.JoinTagValues());
         }
 
         FixId3V1();

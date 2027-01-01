@@ -32,6 +32,7 @@ internal class Program
             }
 
             config.AddCommands(services);
+            config.CancellationExitCode(130);
             config.SetApplicationVersion(AppVersion.Get());
         });
         app.SetDefaultCommand<TuiApp>();
@@ -50,7 +51,7 @@ internal class Program
         {
             e.Cancel = true;
             cst.Cancel();
-            Console.WriteLine("Cancellation requested...");
+            Console.Error.WriteLine("Cancellation requested...");
         };
     }
 }

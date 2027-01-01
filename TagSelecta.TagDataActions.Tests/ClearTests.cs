@@ -55,7 +55,7 @@ public class ClearTests
             }
             else
             {
-                Assert.Equal(field.Text, current.GetValue(field.Key));
+                Assert.Equal(field.Value, current.GetValue(field.Key));
             }
         }
 

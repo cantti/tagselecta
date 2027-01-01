@@ -3,6 +3,7 @@ using Refit;
 using Spectre.Console.Cli;
 using TagSelecta.Commands;
 using TagSelecta.Commands.Cli.Find;
+using TagSelecta.Commands.Cli.Inspect;
 using TagSelecta.Commands.Tui;
 using TagSelecta.TagDataActions.AutoTrack;
 using TagSelecta.TagDataActions.Clear;
@@ -28,23 +29,16 @@ public static class CommandRegistration
     {
         AddEdit(configurator, services);
         AddExtractPicture(configurator, services);
-        configurator
-            .AddTagDataAction<EmbedPictureAction>(services)
-            .WithDescription(
-                "Find and embed a local front cover using the configured cover art priority."
-            );
+        AddEmbedPicture(configurator, services);
         AddTitleCase(configurator, services);
         AddTrim(configurator, services);
         AddSplit(configurator, services);
-        configurator
-            .AddTagDataAction<FlacSplitAction>(services)
-            .WithDescription(
-                "Split a FLAC image into tagged tracks using a CUE sheet (writes immediately)."
-            );
+        AddFlacSplit(configurator, services);
         AddDiscogs(configurator, services);
         AddAutoTrack(configurator, services);
         AddMove(configurator, services);
         AddFind(configurator, services);
+        AddInspect(configurator, services);
         AddMusicBrainz(configurator, services);
         AddClearExcept(configurator, services);
         AddClear(configurator, services);
@@ -114,6 +108,15 @@ public static class CommandRegistration
             .WithDescription("Extract pictures to files.");
     }
 
+    private static void AddEmbedPicture(IConfigurator configurator, IServiceCollection services)
+    {
+        configurator
+            .AddTagDataAction<EmbedPictureAction>(services)
+            .WithDescription(
+                "Find and embed a local front cover using the configured cover art priority."
+            );
+    }
+
     private static void AddMove(IConfigurator configurator, IServiceCollection services)
     {
         configurator
@@ -126,6 +129,15 @@ public static class CommandRegistration
         configurator
             .AddTagDataAction<SplitAction>(services)
             .WithDescription("Split artists, album artists, composers and genres");
+    }
+
+    private static void AddFlacSplit(IConfigurator configurator, IServiceCollection services)
+    {
+        configurator
+            .AddTagDataAction<FlacSplitAction>(services)
+            .WithDescription(
+                "Split a FLAC image into tagged tracks using a CUE sheet (writes immediately)."
+            );
     }
 
     private static void AddTitleCase(IConfigurator configurator, IServiceCollection services)
@@ -153,6 +165,16 @@ public static class CommandRegistration
                 "--query",
                 "\"{{ title | string.downcase |  string.contains 'dub' }}\""
             );
+    }
+
+    private static void AddInspect(IConfigurator configurator, IServiceCollection services)
+    {
+        configurator
+            .AddCommand<InspectCommand>("inspect")
+            .WithDescription(
+                "Inspect metadata without modifying files. Use --json for structured output."
+            )
+            .WithExample("inspect", ".", "--json");
     }
 
     private static void AddMusicBrainz(IConfigurator configurator, IServiceCollection services)

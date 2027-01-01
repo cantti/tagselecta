@@ -14,7 +14,7 @@ To execute commands from the CLI, run `tagselecta <command> <path>`.
 
 `Path` can be a single file or a directory (recursive).
 
-Some commands available only in the CLI mode: `find` to find files by metadata.
+CLI-only commands include `find` to find files by metadata and `inspect` to read metadata without changes, with optional JSON output for scripts and agents.
 
 The CLI is built using [Spectre.Console](https://github.com/spectreconsole/spectre.console) for rich command-line output
 and [TagLibSharp](https://github.com/mono/taglib-sharp) for tag manipulation.
@@ -196,6 +196,14 @@ Most commands and options have aliases. For example, `:e` is an alias for `:edit
 
 CLI mode is useful for scripts and quick edits.
 
+Read metadata without making changes:
+
+```sh
+tagselecta inspect /music/album --json
+```
+
+See the [inspection reference](docs/docs/05-cli/04-inspect.md) for the JSON response and error handling.
+
 Basic syntax:
 
 ```
@@ -222,6 +230,7 @@ COMMANDS:
     autotrack <path>         Auto track
     move <path>              Move (rename) files to another directory
     find <path>              Find files by metadata
+    inspect <path>           Inspect metadata without modifying files; supports JSON
     musicbrainz <path>       Update album from a MusicBrainz release URL or release ID
     ui <path>                Interactive UI (TUI)
 ```

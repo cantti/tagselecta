@@ -16,7 +16,7 @@ To execute commands from the CLI, run `tagselecta <command> <path>`.
 
 `Path` can be a single file or a directory (recursive).
 
-The `find` command searches files by metadata and is available only in CLI mode.
+The CLI-only `find` command searches files by metadata. The CLI-only [`inspect`](05-cli/04-inspect.md) command reads metadata without changes and supports JSON output for scripts and agents.
 
 The CLI is built using [Spectre.Console](https://github.com/spectreconsole/spectre.console) for rich command-line output and [TagLibSharp](https://github.com/mono/taglib-sharp) for tag manipulation.
 

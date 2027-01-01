@@ -32,6 +32,7 @@ COMMANDS:
     autotrack <path>         Auto track
     move <path>              Move (rename) files to another directory
     find <path>              Find files by metadata
+    inspect <path>           Inspect metadata without modifying files; supports JSON
     musicbrainz <path>       Update album from a MusicBrainz release URL or
                              release ID
     clearexcept <path>       Clear all tag fields except the specified ones and
@@ -280,6 +281,30 @@ OPTIONS:
         --norecursive    Do not scan subdirectories
         --yes            Skip confirmation before writing changes to files
     -q, --query          Find query
+```
+
+### Inspect command
+
+Read metadata without modifying files. See [Inspect metadata](04-inspect.md) for examples.
+
+```text
+DESCRIPTION:
+Inspect metadata without modifying files. Use --json for structured output
+
+USAGE:
+    tagselecta inspect <path> [OPTIONS]
+
+EXAMPLES:
+    tagselecta inspect . --json
+
+ARGUMENTS:
+    <path>
+
+OPTIONS:
+    -h, --help            Prints help information
+        --norecursive     Do not scan subdirectories
+        --yes             Skip confirmation before writing changes to files
+        --json            Output JSON without console formatting
 ```
 
 ### Discogs command

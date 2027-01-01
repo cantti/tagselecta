@@ -18,7 +18,7 @@ public class TagDataFormatter
         _tagDataForTemplate = new Dictionary<string, string>();
         foreach (var field in tagData.Fields)
         {
-            _tagDataForTemplate.Add(field.Key, S(field.Text.JoinTagValues()));
+            _tagDataForTemplate.Add(field.Key, S(field.Value.JoinTagValues()));
         }
 
         _tagDataForTemplate["path"] = S(path);

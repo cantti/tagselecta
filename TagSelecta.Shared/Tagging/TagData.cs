@@ -68,7 +68,7 @@ public class TagData
     public IReadOnlyList<string> GetValue(string key)
     {
         key = key.NormalizeKey();
-        return _fields.Find(cf => cf.Key == key)?.Text ?? [];
+        return _fields.Find(cf => cf.Key == key)?.Value ?? [];
     }
 
     public TagData Clone()
