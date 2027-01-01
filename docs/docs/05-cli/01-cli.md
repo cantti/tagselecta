@@ -34,4 +34,6 @@ Use [`inspect`](04-inspect.md) to read metadata without making changes. Its `--j
 
 Use [`--dry-run`](05-dry-run.md) with tag-only actions to preview changes without saving. Add `--json` for machine-readable before/after metadata.
 
+Want to describe changes in plain language? See the [AI agent guide](../03-ai-agents.md) for skill installation and an example workflow.
+
 To open the TUI instead, run `tagselecta`, `tagselecta <path>`, or `tagselecta ui <path>`. TUI startup options include `--no-recursive` and `--filter`; see [getting started](../03-usage/01-get-started.md).

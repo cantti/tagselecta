@@ -8,6 +8,8 @@ TagSelecta is a cross-platform, opinionated command-line tool for managing audio
 
 The tool supports two modes: interactive UI (TUI) and command-line interface (CLI).
 
+**AI-assisted tagging:** use your AI agent to inspect metadata, suggest corrections, and preview changes before saving. See the [AI agent guide](docs/docs/03-ai-agents.md).
+
 Run `tagselecta` to open the TUI in the current directory, or `tagselecta <path>` to open a file or directory. `tagselecta ui <path>` also works.
 
 To execute commands from the CLI, run `tagselecta <command> <path>`.
@@ -22,6 +24,7 @@ and [TagLibSharp](https://github.com/mono/taglib-sharp) for tag manipulation.
 ## Features
 
 - CLI and TUI modes
+- Agent skill for natural-language metadata cleanup with previews and approval
 - `:edit` command to read and write tags
 - `:move` command to move and rename files
 - `:embedpicture` to find and embed local front covers using configurable filename priorities
@@ -244,6 +247,18 @@ COMMANDS:
     musicbrainz <path>       Update album from a MusicBrainz release URL or release ID
     ui <path>                Interactive UI (TUI)
 ```
+
+## AI agents
+
+The optional [TagSelecta skill](skills/tagselecta/SKILL.md) teaches agents to inspect metadata, preview changes, ask for approval, and verify saved results.
+
+```sh
+npx skills add cantti/tagselecta --skill tagselecta -g
+```
+
+Install TagSelecta separately. The skill installer requires Node.js.
+
+See the [AI agent guide](docs/docs/03-ai-agents.md) for setup and an example request.
 
 ## Read More
 
