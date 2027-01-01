@@ -60,6 +60,7 @@ public class InspectCommand(IAnsiConsole console, IAudioFileScanner scanner, ITa
         {
             console.WriteLine(file.Path);
             CliOutput.WriteTagData(console, file.TagData);
+            console.WriteLine();
         }
 
         foreach (var error in result.Errors)

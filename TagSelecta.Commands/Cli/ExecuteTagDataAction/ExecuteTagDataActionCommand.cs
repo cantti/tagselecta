@@ -163,6 +163,7 @@ public class ExecuteTagDataActionCommand<TSettings>(
             CliOutput.WriteTagData(console, file.GetBackupTagDataCopy());
             console.WriteLine("After:");
             CliOutput.WriteTagData(console, file.GetCurrentTagDataCopy());
+            console.WriteLine();
         }
 
         foreach (var error in errors)
