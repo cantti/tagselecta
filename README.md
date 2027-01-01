@@ -24,7 +24,6 @@ and [TagLibSharp](https://github.com/mono/taglib-sharp) for tag manipulation.
 ## Features
 
 - CLI and TUI modes
-- Agent skill for natural-language metadata cleanup with previews and approval
 - `:edit` command to read and write tags
 - `:move` command to move and rename files
 - `:embedpicture` to find and embed local front covers using configurable filename priorities
@@ -46,6 +45,7 @@ and [TagLibSharp](https://github.com/mono/taglib-sharp) for tag manipulation.
 - Metadata scrolling, configurable colors, and Nerd Font icons
 - Command history and autocompletion
 - Startup command that runs automatically when the TUI starts
+- Agent skill for natural-language metadata cleanup with previews and approval
 
 ## TUI vs CLI
 
